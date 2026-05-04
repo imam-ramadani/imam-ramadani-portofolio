@@ -241,8 +241,8 @@ This project is open source and available under the [MIT License](LICENSE).
 ## 📞 Contact
 
 **Imam Ramadani**
-- Email: imam.ramadani@email.com
-- LinkedIn: [linkedin.com/in/imam-ramadani](https://linkedin.com/in/imam-ramadani)
+- Email: imamramadani20@gmail.com
+- LinkedIn: [linkedin.com/in/imam-ramadani-0a1b381a5](https://linkedin.com/in/imam-ramadani-0a1b381a5)
 - GitHub: [github.com/imam-ramadani](https://github.com/imam-ramadani)
 
 ---
