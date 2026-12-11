@@ -1,18 +1,19 @@
-# Imam Ramadani - Fullstack Developer Portfolio
+# Imam Ramadani - Backend & Fullstack Developer Portfolio
 
-A modern, responsive portfolio showcasing 3+ years of experience in financial systems development and ETL programming at Mandiri Utama Finance.
+A modern, responsive single-page portfolio showcasing **4+ years of experience** building scalable enterprise microservices, digital banking onboarding systems, and financial data pipelines at **PT Bank Mandiri (Persero) Tbk** and **Mandiri Utama Finance**.
 
 ## 🚀 Live Demo
 
-[View Portfolio](http://localhost:8000) (when running locally)
+- **GitHub Pages:** [https://imam-ramadani.github.io/imam-ramadani-portofolio/](https://imam-ramadani.github.io/imam-ramadani-portofolio/)
+- **Local Preview:** [http://localhost:8000](http://localhost:8000)
 
 ## 🎯 Overview
 
 This portfolio demonstrates expertise in:
-- **Financial Systems Architecture** - Enterprise banking solutions
-- **Fullstack Development** - Java Spring Boot, React.js, ETL tools
-- **ETL & Data Processing** - SSIS, Pentaho, database optimization
-- **Mobile-First Design** - Responsive, accessible, PWA-ready
+- **Enterprise Microservices & Backend** - Java (11/17/21), Spring Boot, gRPC, Apache Kafka, Redis, Flyway, JUnit
+- **Banking & Financial Systems** - Livin' Food & Livin' Merchant onboarding, RMT & BPD dashboards, CAMS journal engine, multi-bank funding integrations
+- **Fullstack, ETL & Cloud-Native CI/CD** - React.js, Oracle, SQL Server, PostgreSQL, Pentaho, SSIS, Docker, Red Hat OpenShift (OCP), Jenkins
+- **Mobile-First Design** - Strict semantic HTML5 (zero non-semantic `<div>`), WCAG AA accessibility, Dark Mode, and PWA manifest
 
 ## 🛠️ Tech Stack
 
@@ -37,14 +38,18 @@ This portfolio demonstrates expertise in:
 
 ```
 imam-ramadani-portofolio/
-├── index.html          # Main HTML file
-├── style.css           # Complete CSS with custom properties
-├── script.js           # Interactive JavaScript
-├── plan/              # Planning documents
+├── index.html          # Semantic HTML5 single-page portfolio
+├── style.css           # Financial Trust design system + Dark Mode
+├── script.js           # Interactive carousel, theme & SVG architecture
+├── manifest.json       # PWA Web App Manifest
+├── assets/             # Profile photo & screenshots
+├── plan/               # Planning documents & CV 2026
 │   ├── 01-brainstorm.md
 │   ├── 02-details.md
-│   └── 03-execution.md
-└── README.md          # This file
+│   ├── 03-execution.md
+│   ├── 04-results.md
+│   └── CV IMAM RAMADANI 2026.pdf
+└── README.md           # This file
 ```
 
 ## 🏃‍♂️ Quick Start
@@ -241,8 +246,9 @@ This project is open source and available under the [MIT License](LICENSE).
 ## 📞 Contact
 
 **Imam Ramadani**
-- Email: imamramadani20@gmail.com
-- LinkedIn: [linkedin.com/in/imam-ramadani-0a1b381a5](https://linkedin.com/in/imam-ramadani-0a1b381a5)
+- Email: [imam.ramadani20@gmail.com](mailto:imam.ramadani20@gmail.com)
+- WhatsApp: [+62 895-3225-50446](https://wa.me/62895322550446)
+- LinkedIn: [linkedin.com/in/imam-ramadani-0a1b381a5](https://linkedin.com/in/imam-ramadani-0a1b381a5/)
 - GitHub: [github.com/imam-ramadani](https://github.com/imam-ramadani)
 
 ---

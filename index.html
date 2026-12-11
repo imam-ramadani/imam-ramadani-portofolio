@@ -1,658 +1,833 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Imam Ramadani - Fullstack Developer & ETL Programmer</title>
-    <meta name="description" content="Fullstack Developer with 3+ years experience in financial systems. Expert in Java Spring Boot, React.js, ETL tools, and enterprise banking solutions.">
-    <meta name="keywords" content="fullstack developer, ETL programmer, Java Spring Boot, React.js, financial systems, banking technology">
-    <meta name="author" content="Imam Ramadani">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imam Ramadani — Backend &amp; Fullstack Developer | Financial Systems</title>
+  <meta name="description" content="Portfolio of Imam Ramadani, Backend &amp; Fullstack Developer with 4+ years of experience building scalable enterprise microservices and financial systems at PT Bank Mandiri and Mandiri Utama Finance.">
+  <meta name="keywords" content="Imam Ramadani, Backend Developer, Fullstack Developer, Java Spring Boot, Microservices, gRPC, Apache Kafka, Redis, React.js, ETL, Financial Systems, Bank Mandiri">
+  <meta name="author" content="Imam Ramadani">
+  <meta name="theme-color" content="#0F172A">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Imam Ramadani — Backend &amp; Fullstack Developer">
+  <meta property="og:description" content="4+ years building scalable enterprise microservices, banking onboarding systems, and financial data pipelines.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://imam-ramadani.github.io/imam-ramadani-portofolio/">
+  <meta property="og:image" content="assets/myimage.jpeg">
 
-    <!-- PWA Meta Tags -->
-    <meta name="theme-color" content="#0F172A">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Imam Ramadani Portfolio">
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+  <!-- Fonts: Inter, Open Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Styles -->
-    <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Prevent theme flash on load -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Imam Ramadani",
+      "jobTitle": "Backend Developer | Fullstack Developer",
+      "url": "https://imam-ramadani.github.io/imam-ramadani-portofolio/",
+      "email": "mailto:imam.ramadani20@gmail.com",
+      "telephone": "+62895322550446",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Jakarta Timur",
+        "addressCountry": "ID"
+      },
+      "sameAs": [
+        "https://linkedin.com/in/imam-ramadani-0a1b381a5/",
+        "https://github.com/imam-ramadani"
+      ]
+    }
+  </script>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar" role="navigation" aria-label="Main navigation">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <span class="logo-text">IR</span>
-            </div>
-            <button class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
-                <span class="hamburger"></span>
-                <span class="hamburger"></span>
-                <span class="hamburger"></span>
-            </button>
-            <ul class="nav-menu" role="menubar">
-                <li class="nav-item" role="none">
-                    <a href="#hero" class="nav-link" role="menuitem">Home</a>
-                </li>
-                <li class="nav-item" role="none">
-                    <a href="#expertise" class="nav-link" role="menuitem">Expertise</a>
-                </li>
-                <li class="nav-item" role="none">
-                    <a href="#projects" class="nav-link" role="menuitem">Projects</a>
-                </li>
-                <li class="nav-item" role="none">
-                    <a href="#experience" class="nav-link" role="menuitem">Experience</a>
-                </li>
-                <li class="nav-item" role="none">
-                    <a href="#contact" class="nav-link" role="menuitem">Contact</a>
-                </li>
-            </ul>
-            <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
-                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="5"></circle>
-                    <line x1="12" y1="1" x2="12" y2="3"></line>
-                    <line x1="12" y1="21" x2="12" y2="23"></line>
-                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                    <line x1="1" y1="12" x2="3" y2="12"></line>
-                    <line x1="21" y1="12" x2="23" y2="12"></line>
-                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                </svg>
-                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                </svg>
-            </button>
-        </div>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="site-header">
+    <nav class="navbar container" aria-label="Primary Navigation">
+      <a href="#home" class="brand-logo" aria-label="Imam Ramadani Home">
+        <span class="brand-monogram" aria-hidden="true">IR</span>
+        <span class="brand-text">Imam Ramadani</span>
+      </a>
+
+      <ul class="nav-menu" id="nav-menu" role="list">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#expertise" class="nav-link">Expertise</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#architecture" class="nav-link">Architecture</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <menu class="nav-actions">
+        <li>
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Toggle dark mode"
+            aria-pressed="false"
+            title="Switch Light / Dark Mode"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </li>
+        <li>
+          <button
+            type="button"
+            class="mobile-menu-toggle"
+            id="mobile-menu-toggle"
+            aria-label="Toggle navigation menu"
+            aria-controls="nav-menu"
+            aria-expanded="false"
+          >
+            <span class="hamburger-bar" aria-hidden="true"></span>
+            <span class="hamburger-bar" aria-hidden="true"></span>
+            <span class="hamburger-bar" aria-hidden="true"></span>
+          </button>
+        </li>
+      </menu>
     </nav>
+  </header>
 
+  <main id="main-content">
     <!-- Hero Section -->
-    <section id="hero" class="hero-section">
-        <div class="hero-container">
-            <div class="hero-content">
-                <h1 class="hero-title">
-                    <span class="hero-name">Imam Ramadani</span>
-                    <span class="hero-subtitle">Fullstack Developer & ETL Programmer</span>
-                </h1>
-                <p class="hero-description">
-                    3+ Years Building Enterprise Financial Systems at Mandiri Utama Finance.
-                    Expert in Java Spring Boot, React.js, ETL Tools, and Banking Technology Solutions.
+    <section id="home" class="hero-section" aria-labelledby="hero-heading">
+      <article class="hero-grid container">
+        <header class="hero-content">
+          <p class="hero-eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            Banking &amp; Financial Technology Specialist
+          </p>
+
+          <hgroup class="hero-titles">
+            <h1 id="hero-heading" class="hero-title">Imam Ramadani</h1>
+            <p class="hero-subtitle">Backend Developer <span class="divider-gold" aria-hidden="true">|</span> Fullstack Developer</p>
+          </hgroup>
+
+          <p class="hero-description">
+            Results-driven engineer with <strong>4+ years of experience</strong> building scalable enterprise microservices,
+            digital banking onboarding systems, and high-reliability financial data pipelines across
+            <strong>PT Bank Mandiri (Persero) Tbk</strong> and <strong>Mandiri Utama Finance</strong>.
+          </p>
+
+          <dl class="hero-metrics" aria-label="Career Highlights">
+            <article class="metric-item">
+              <dt>Years Experience</dt>
+              <dd class="metric-value" data-count="4" data-suffix="+">4+</dd>
+            </article>
+            <article class="metric-item">
+              <dt>Bank Integrations</dt>
+              <dd class="metric-value" data-count="5" data-suffix="+">5+</dd>
+            </article>
+            <article class="metric-item">
+              <dt>Core Ecosystems</dt>
+              <dd class="metric-value">Livin' &amp; CAMS</dd>
+            </article>
+          </dl>
+
+          <menu class="hero-actions">
+            <li><a href="#projects" class="btn btn-primary">View Projects</a></li>
+            <li><a href="plan/CV%20IMAM%20RAMADANI%202026.pdf" class="btn btn-secondary" download>Download CV</a></li>
+            <li><a href="#contact" class="btn btn-ghost">Get In Touch</a></li>
+          </menu>
+        </header>
+
+        <aside class="hero-visual" aria-label="Profile and System Overview">
+          <figure class="profile-frame">
+            <img
+              src="assets/myimage.jpeg"
+              alt="Portrait of Imam Ramadani, Backend and Fullstack Developer"
+              class="profile-photo"
+              width="420"
+              height="420"
+              loading="eager"
+              decoding="async"
+            >
+            <figcaption class="profile-caption">
+              <span class="caption-role">Backend Developer</span>
+              <span class="caption-company">PT Bank Mandiri (Persero) Tbk</span>
+            </figcaption>
+          </figure>
+
+          <!-- Clean, Non-Overlapping Architecture Mini-Preview -->
+          <figure class="hero-arch-card" aria-label="Core Financial Stack Overview">
+            <figcaption class="arch-card-header">
+              <span class="arch-card-title">Enterprise Stack Flow</span>
+              <a href="#architecture" class="arch-card-link">Explore Diagram &rarr;</a>
+            </figcaption>
+            <svg class="hero-arch-svg" viewBox="0 0 420 180" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Enterprise architecture flow connecting Client UI, ETL Pipeline, Financial Core Microservices, and Spring Boot with Kafka and Redis">
+              <!-- Connector Lines -->
+              <line x1="90" y1="44" x2="210" y2="92" class="mini-edge" />
+              <line x1="330" y1="44" x2="210" y2="92" class="mini-edge" />
+              <line x1="210" y1="92" x2="210" y2="148" class="mini-edge" />
+
+              <!-- Top Left: ETL & Data -->
+              <g class="mini-node">
+                <rect x="24" y="18" width="132" height="44" rx="10" class="mini-box" />
+                <text x="90" y="37" class="mini-label">ETL &amp; Data</text>
+                <text x="90" y="52" class="mini-sub">Pentaho · SSIS</text>
+              </g>
+
+              <!-- Top Right: Frontend & Channels -->
+              <g class="mini-node">
+                <rect x="264" y="18" width="132" height="44" rx="10" class="mini-box" />
+                <text x="330" y="37" class="mini-label">Channels &amp; UI</text>
+                <text x="330" y="52" class="mini-sub">Livin' · React.js</text>
+              </g>
+
+              <!-- Center: Financial Core -->
+              <g class="mini-node mini-node--core">
+                <rect x="134" y="70" width="152" height="46" rx="10" class="mini-box mini-box--core" />
+                <text x="210" y="90" class="mini-label mini-label--core">Financial Core</text>
+                <text x="210" y="106" class="mini-sub">gRPC · Kafka · Redis</text>
+              </g>
+
+              <!-- Bottom Center: Spring Boot & DB -->
+              <g class="mini-node">
+                <rect x="118" y="130" width="184" height="42" rx="10" class="mini-box" />
+                <text x="210" y="148" class="mini-label">Java 17/21 Spring Boot</text>
+                <text x="210" y="163" class="mini-sub">Oracle · SQL Server · OpenShift</text>
+              </g>
+            </svg>
+          </figure>
+        </aside>
+      </article>
+
+      <a href="#expertise" class="scroll-indicator" aria-label="Scroll down to Expertise section">
+        <span>Scroll to explore</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </a>
+    </section>
+
+    <!-- Core Expertise Section -->
+    <section id="expertise" class="section expertise-section" aria-labelledby="expertise-heading">
+      <header class="section-header container">
+        <p class="section-eyebrow">Core Capabilities</p>
+        <h2 id="expertise-heading" class="section-title">Enterprise Engineering Expertise</h2>
+        <p class="section-subtitle">
+          Combining high-throughput microservices, mission-critical banking workflows, and automated data pipelines.
+        </p>
+      </header>
+
+      <ul class="expertise-grid container" role="list">
+        <li class="expertise-card reveal">
+          <article>
+            <header class="card-head">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="2" y="3" width="20" height="7" rx="2"></rect>
+                  <rect x="2" y="14" width="20" height="7" rx="2"></rect>
+                  <circle cx="6" cy="6.5" r="1"></circle>
+                  <circle cx="6" cy="17.5" r="1"></circle>
+                </svg>
+              </span>
+              <h3>Microservices &amp; Backend</h3>
+            </header>
+            <p class="card-description">
+              Architecting low-latency distributed backend services with inter-service gRPC, asynchronous Kafka event streams,
+              Redis caching, Cron Job schedulers, and automated JUnit test coverage.
+            </p>
+            <ul class="tech-pills" role="list">
+              <li>Java 11/17/21</li>
+              <li>Spring Boot</li>
+              <li>gRPC</li>
+              <li>Apache Kafka</li>
+              <li>Redis</li>
+              <li>JUnit</li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="expertise-card reveal">
+          <article>
+            <header class="card-head">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M3 21h18"></path>
+                  <path d="M3 10h18"></path>
+                  <path d="M5 6l7-3 7 3"></path>
+                  <path d="M4 10v11"></path>
+                  <path d="M20 10v11"></path>
+                  <path d="M8 14v3"></path>
+                  <path d="M12 14v3"></path>
+                  <path d="M16 14v3"></path>
+                </svg>
+              </span>
+              <h3>Banking &amp; Financial Systems</h3>
+            </header>
+            <p class="card-description">
+              Developing digital banking onboarding flows for Livin' Food &amp; Livin' Merchant, enterprise analytics
+              (RMT &amp; BPD), cash &amp; asset journaling (CAMS), receivable restructuring, and multi-bank funding integrations.
+            </p>
+            <ul class="tech-pills" role="list">
+              <li>Livin' Ecosystem</li>
+              <li>RMT &amp; BPD</li>
+              <li>CAMS Journal</li>
+              <li>Multi-Bank API</li>
+              <li>Idempotency</li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="expertise-card reveal">
+          <article>
+            <header class="card-head">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                </svg>
+              </span>
+              <h3>ETL, Fullstack &amp; DevOps</h3>
+            </header>
+            <p class="card-description">
+              Delivering end-to-end fullstack React.js interfaces, complex Oracle/SQL Server/PostgreSQL stored procedures,
+              Flyway schema migrations, Pentaho &amp; SSIS ETL jobs, and OpenShift CI/CD pipelines.
+            </p>
+            <ul class="tech-pills" role="list">
+              <li>React.js</li>
+              <li>Oracle &amp; SQL Server</li>
+              <li>PostgreSQL</li>
+              <li>Flyway</li>
+              <li>Pentaho &amp; SSIS</li>
+              <li>OpenShift &amp; Docker</li>
+            </ul>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Featured Projects Carousel Section -->
+    <section id="projects" class="section projects-section" aria-labelledby="projects-heading">
+      <header class="section-header container">
+        <p class="section-eyebrow">Selected Work</p>
+        <h2 id="projects-heading" class="section-title">Featured Financial Systems</h2>
+        <p class="section-subtitle">
+          Production enterprise platforms and personal architecture projects engineered for reliability and scale.
+        </p>
+      </header>
+
+      <article class="carousel-wrapper container" aria-roledescription="carousel" aria-label="Featured Projects">
+        <menu class="carousel-controls">
+          <li>
+            <button type="button" class="carousel-btn" id="carousel-prev" aria-label="Previous project">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+          </li>
+          <li>
+            <output class="carousel-counter" id="carousel-counter" aria-live="polite">1 / 4</output>
+          </li>
+          <li>
+            <button type="button" class="carousel-btn" id="carousel-next" aria-label="Next project">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </li>
+        </menu>
+
+        <section class="carousel-viewport" id="carousel-viewport">
+          <ol class="carousel-track" id="carousel-track">
+            <!-- Project 1: Bank Mandiri -->
+            <li class="project-slide">
+              <article class="project-card">
+                <header class="project-header">
+                  <span class="project-badge">PT Bank Mandiri (Persero) Tbk</span>
+                  <time datetime="2026-06">Jun 2026 – Present</time>
+                </header>
+                <h3 class="project-title">Livin' Onboarding &amp; Enterprise Dashboards (RMT / BPD)</h3>
+                <p class="project-description">
+                  Developed and enhanced digital banking onboarding modules within the <strong>Livin' Food</strong> and
+                  <strong>Livin' Merchant</strong> ecosystems. Engineered backend business logic, performance metrics
+                  aggregation, and real-time data processing for <strong>Relation Manager Tools (RMT)</strong> and
+                  <strong>Branch Performance Dashboard (BPD)</strong>.
                 </p>
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <span class="stat-number">3+</span>
-                        <span class="stat-label">Years Experience</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">40%</span>
-                        <span class="stat-label">Faster Processing</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">5+</span>
-                        <span class="stat-label">Bank Integrations</span>
-                    </div>
-                </div>
-                <div class="hero-actions">
-                    <a href="#projects" class="btn btn-primary" role="button">View Projects</a>
-                    <a href="#contact" class="btn btn-secondary" role="button">Get In Touch</a>
-                </div>
-            </div>
-            <div class="hero-visual">
-                <div class="hero-image-wrapper">
-                    <img src="assets/myimage.jpeg" alt="Imam Ramadani" class="hero-image" loading="lazy">
-                </div>
-                <div class="architecture-preview">
-                    <svg class="preview-svg" viewBox="0 0 400 300">
-                        <!-- Connection lines -->
-                        <line x1="200" y1="150" x2="100" y2="80" stroke="#D4AF37" stroke-width="2" stroke-dasharray="4" opacity="0.6"/>
-                        <line x1="200" y1="150" x2="300" y2="80" stroke="#D4AF37" stroke-width="2" stroke-dasharray="4" opacity="0.6"/>
-                        <line x1="200" y1="150" x2="200" y2="240" stroke="#D4AF37" stroke-width="2" stroke-dasharray="4" opacity="0.6"/>
-                        <line x1="100" y1="80" x2="200" y2="40" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="3" opacity="0.4"/>
-                        <line x1="300" y1="80" x2="200" y2="40" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="3" opacity="0.4"/>
-                        
-                        <!-- Nodes -->
-                        <g transform="translate(200, 150)">
-                            <circle r="25" fill="rgba(212,175,55,0.2)" stroke="#D4AF37" stroke-width="2"/>
-                            <text x="0" y="-5" text-anchor="middle" fill="#D4AF37" font-size="12" font-weight="bold">🏦</text>
-                            <text x="0" y="12" text-anchor="middle" fill="#FFF" font-size="8">Financial</text>
-                            <text x="0" y="22" text-anchor="middle" fill="#FFF" font-size="8">Core</text>
-                        </g>
-                        
-                        <g transform="translate(100, 80)">
-                            <circle r="22" fill="rgba(212,175,55,0.15)" stroke="#D4AF37" stroke-width="1.5"/>
-                            <text x="0" y="-5" text-anchor="middle" fill="#D4AF37" font-size="14">🔄</text>
-                            <text x="0" y="12" text-anchor="middle" fill="#FFF" font-size="7">ETL</text>
-                            <text x="0" y="21" text-anchor="middle" fill="#FFF" font-size="7">Engine</text>
-                        </g>
-                        
-                        <g transform="translate(300, 80)">
-                            <circle r="22" fill="rgba(212,175,55,0.15)" stroke="#D4AF37" stroke-width="1.5"/>
-                            <text x="0" y="-5" text-anchor="middle" fill="#D4AF37" font-size="14">💻</text>
-                            <text x="0" y="12" text-anchor="middle" fill="#FFF" font-size="7">React</text>
-                            <text x="0" y="21" text-anchor="middle" fill="#FFF" font-size="7">Frontend</text>
-                        </g>
-                        
-                        <g transform="translate(200, 240)">
-                            <circle r="22" fill="rgba(212,175,55,0.15)" stroke="#D4AF37" stroke-width="1.5"/>
-                            <text x="0" y="-5" text-anchor="middle" fill="#D4AF37" font-size="14">⚙️</text>
-                            <text x="0" y="12" text-anchor="middle" fill="#FFF" font-size="7">Spring</text>
-                            <text x="0" y="21" text-anchor="middle" fill="#FFF" font-size="7">Boot</text>
-                        </g>
-                        
-                        <g transform="translate(200, 40)">
-                            <circle r="18" fill="rgba(212,175,55,0.1)" stroke="#D4AF37" stroke-width="1" opacity="0.7"/>
-                            <text x="0" y="-3" text-anchor="middle" fill="#D4AF37" font-size="12">☁️</text>
-                            <text x="0" y="10" text-anchor="middle" fill="#FFF" font-size="6">Cloud</text>
-                        </g>
-                    </svg>
-                </div>
-            </div>
-        </div>
-        <div class="scroll-indicator">
-            <span class="scroll-text">Scroll to explore</span>
-            <div class="scroll-mouse">
-                <div class="scroll-wheel"></div>
-            </div>
-        </div>
+                <ul class="project-highlights" role="list">
+                  <li>High-performance inter-service communication with gRPC &amp; real-time async events via Apache Kafka</li>
+                  <li>Redis caching &amp; automated Cron Job schedulers optimizing dashboard responsiveness</li>
+                  <li>Zero-downtime Oracle &amp; SQL Server migrations with Flyway; containerized on Red Hat OpenShift</li>
+                </ul>
+                <footer class="project-footer">
+                  <ul class="tech-pills tech-pills--gold" role="list">
+                    <li>Java 17/21</li>
+                    <li>Spring Boot</li>
+                    <li>gRPC</li>
+                    <li>Kafka</li>
+                    <li>Redis</li>
+                    <li>Flyway</li>
+                    <li>Docker &amp; OCP</li>
+                  </ul>
+                </footer>
+              </article>
+            </li>
+
+            <!-- Project 2: CAMS -->
+            <li class="project-slide">
+              <article class="project-card">
+                <header class="project-header">
+                  <span class="project-badge">Mandiri Utama Finance (via IBM Delivery)</span>
+                  <time datetime="2025-05">May 2025 – Mar 2026</time>
+                </header>
+                <h3 class="project-title">Cash &amp; Assets Management System (CAMS)</h3>
+                <p class="project-description">
+                  Built core financial modules for the enterprise Cash and Assets Management System, combining an
+                  automated journal processing engine with React.js operational interfaces to strengthen financial
+                  tracking, vendor governance, and audit compliance.
+                </p>
+                <ul class="project-highlights" role="list">
+                  <li>Engineered journal engine using PostgreSQL stored procedures &amp; Pentaho ETL pipelines</li>
+                  <li>Developed fullstack vendor maintenance modules with React.js, Java Spring Boot &amp; PostgreSQL</li>
+                  <li>Delivered real-time transaction monitoring &amp; automated journal audit reporting</li>
+                </ul>
+                <footer class="project-footer">
+                  <ul class="tech-pills tech-pills--gold" role="list">
+                    <li>React.js</li>
+                    <li>Java Spring Boot</li>
+                    <li>PostgreSQL</li>
+                    <li>Pentaho ETL</li>
+                    <li>Stored Procedures</li>
+                  </ul>
+                </footer>
+              </article>
+            </li>
+
+            <!-- Project 3: Receivable Restructuring & Multi-Bank -->
+            <li class="project-slide">
+              <article class="project-card">
+                <header class="project-header">
+                  <span class="project-badge">Mandiri Utama Finance (via PT XSIS)</span>
+                  <time datetime="2022-08">Aug 2022 – May 2025</time>
+                </header>
+                <h3 class="project-title">Receivable Restructuring &amp; Multi-Bank Disbursement</h3>
+                <p class="project-description">
+                  Reengineered receivable restructuring, rescheduling, and multi-bank funding integration systems
+                  handling high-volume vehicle financing transactions across Bank Mandiri, Bank BSI, BTPN, BMTP,
+                  and Bank Jago.
+                </p>
+                <ul class="project-highlights" role="list">
+                  <li>Integrated 5+ funding banks (Mandiri, BSI, BTPN, BMTP, Bank Jago) via ETL, APIs &amp; Oracle procedures</li>
+                  <li>Optimized JSON disbursement payload processing and eligibility validation logic for Bank Mandiri &amp; BSI</li>
+                  <li>Built restructuring monitoring &amp; payment-vs-due-date mismatch validation pipelines</li>
+                </ul>
+                <footer class="project-footer">
+                  <ul class="tech-pills tech-pills--gold" role="list">
+                    <li>Java Spring Boot</li>
+                    <li>CodeIgniter</li>
+                    <li>SSIS ETL</li>
+                    <li>Oracle PL/SQL</li>
+                    <li>REST &amp; JSON</li>
+                  </ul>
+                </footer>
+              </article>
+            </li>
+
+            <!-- Project 4: Personal Payment System -->
+            <li class="project-slide">
+              <article class="project-card">
+                <header class="project-header">
+                  <span class="project-badge">Personal Project — Open Source</span>
+                  <a href="https://github.com/imam-ramadani/allo-backend-test" class="project-repo-link" target="_blank" rel="noopener noreferrer">
+                    View on GitHub &nearr;
+                  </a>
+                </header>
+                <h3 class="project-title">Resilient Microservices Payment System</h3>
+                <p class="project-description">
+                  Designed a fault-tolerant microservices-based payment system engineered to guarantee transactional
+                  integrity under real-world distributed failure scenarios such as duplicate webhooks and network partitions.
+                </p>
+                <ul class="project-highlights" role="list">
+                  <li>Implemented idempotency keys to strictly prevent duplicate payment processing</li>
+                  <li>Simulated production edge cases: duplicate callbacks, timeouts &amp; network retries</li>
+                  <li>Architected for strong data consistency and high system reliability</li>
+                </ul>
+                <footer class="project-footer">
+                  <ul class="tech-pills tech-pills--gold" role="list">
+                    <li>Microservices</li>
+                    <li>Idempotency</li>
+                    <li>Java Spring Boot</li>
+                    <li>Distributed Systems</li>
+                    <li>Data Consistency</li>
+                  </ul>
+                </footer>
+              </article>
+            </li>
+          </ol>
+        </section>
+
+        <nav class="carousel-dots" id="carousel-dots" aria-label="Select featured project">
+          <button type="button" class="carousel-dot active" data-slide="0" aria-label="Show project 1" aria-current="true"></button>
+          <button type="button" class="carousel-dot" data-slide="1" aria-label="Show project 2"></button>
+          <button type="button" class="carousel-dot" data-slide="2" aria-label="Show project 3"></button>
+          <button type="button" class="carousel-dot" data-slide="3" aria-label="Show project 4"></button>
+        </nav>
+      </article>
     </section>
 
-    <!-- Expertise Section -->
-    <section id="expertise" class="expertise-section">
-        <div class="container">
-            <header class="section-header">
-                <h2 class="section-title">Core Expertise</h2>
-                <p class="section-subtitle">Specialized in financial systems development and data processing</p>
+    <!-- Experience & Education Timeline Section -->
+    <section id="experience" class="section experience-section" aria-labelledby="experience-heading">
+      <header class="section-header container">
+        <p class="section-eyebrow">Career Journey</p>
+        <h2 id="experience-heading" class="section-title">Professional Experience</h2>
+        <p class="section-subtitle">
+          Over 4 years delivering enterprise banking and multi-finance systems in Jakarta, Indonesia.
+        </p>
+      </header>
+
+      <ol class="timeline container">
+        <li class="timeline-item reveal">
+          <article class="timeline-card timeline-card--current">
+            <header class="timeline-head">
+              <hgroup>
+                <h3>Backend Developer</h3>
+                <p class="timeline-company">PT Bank Mandiri (Persero) Tbk — Jakarta, Indonesia</p>
+              </hgroup>
+              <time class="timeline-period" datetime="2026-06">Jun 2026 – Present</time>
             </header>
+            <ul class="timeline-points" role="list">
+              <li>Developed and enhanced onboarding modules for digital banking features within <strong>Livin' Food</strong> and <strong>Livin' Merchant</strong> ecosystems using Java (Spring Boot) and microservices architecture.</li>
+              <li>Engineered complex backend business logic, performance metrics aggregation, and data processing services for <strong>Relation Manager Tools (RMT)</strong> and <strong>Branch Performance Dashboard (BPD)</strong>.</li>
+              <li>Implemented high-performance inter-service communication using <strong>gRPC</strong> and real-time asynchronous event processing using <strong>Apache Kafka</strong>.</li>
+              <li>Designed caching mechanisms with <strong>Redis</strong> and integrated automated background schedulers using <strong>Cron Jobs</strong> to optimize system responsiveness.</li>
+              <li>Managed seamless database schema migrations across <strong>Oracle</strong> and <strong>SQL Server</strong> environments using <strong>Flyway</strong>, maintaining high test coverage with <strong>JUnit</strong>.</li>
+              <li>Facilitated CI/CD pipelines and containerized deployments using <strong>Jenkins, Docker, Red Hat OpenShift (OCP), JFrog, and Bitbucket</strong> in Agile/Scrum teams (JIRA &amp; Confluence).</li>
+            </ul>
+          </article>
+        </li>
 
-            <div class="expertise-grid">
-                <article class="expertise-card">
-                    <div class="card-icon">🎯</div>
-                    <h3 class="card-title">Financial Systems</h3>
-                    <p class="card-description">
-                        Building robust banking applications with focus on transaction security,
-                        compliance, and regulatory requirements.
-                    </p>
-                    <ul class="expertise-list">
-                        <li>Receivable Management Systems</li>
-                        <li>Bank Integration APIs</li>
-                        <li>Financial Reporting</li>
-                        <li>Risk Assessment Tools</li>
-                    </ul>
-                </article>
-
-                <article class="expertise-card">
-                    <div class="card-icon">🔧</div>
-                    <h3 class="card-title">ETL & Data Processing</h3>
-                    <p class="card-description">
-                        Designing efficient data pipelines for financial data transformation,
-                        validation, and automated processing.
-                    </p>
-                    <ul class="expertise-list">
-                        <li>SSIS Package Development</li>
-                        <li>Pentaho ETL Solutions</li>
-                        <li>Data Quality Assurance</li>
-                        <li>Performance Optimization</li>
-                    </ul>
-                </article>
-
-                <article class="expertise-card">
-                    <div class="card-icon">💻</div>
-                    <h3 class="card-title">Fullstack Development</h3>
-                    <p class="card-description">
-                        End-to-end application development from database design to user interfaces,
-                        ensuring seamless user experiences.
-                    </p>
-                    <ul class="expertise-list">
-                        <li>Java Spring Boot APIs</li>
-                        <li>React.js Applications</li>
-                        <li>Microservices Architecture</li>
-                        <li>Database Optimization</li>
-                    </ul>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="projects-section">
-        <div class="container">
-            <header class="section-header">
-                <h2 class="section-title">Featured Projects</h2>
-                <p class="section-subtitle">Enterprise solutions with measurable business impact</p>
+        <li class="timeline-item reveal">
+          <article class="timeline-card">
+            <header class="timeline-head">
+              <hgroup>
+                <h3>Fullstack Developer &amp; ETL Developer</h3>
+                <p class="timeline-company">IBM Delivery Indonesia (Placement at Mandiri Utama Finance) — Jakarta, Indonesia</p>
+              </hgroup>
+              <time class="timeline-period" datetime="2025-05">May 2025 – Mar 2026</time>
             </header>
+            <ul class="timeline-points" role="list">
+              <li>Developed journal engine for <strong>Cash and Assets Management System (CAMS)</strong> using PostgreSQL stored procedures and Pentaho ETL.</li>
+              <li>Built vendor maintenance modules for CAMS using React.js, Java Spring Boot, and PostgreSQL.</li>
+              <li>Developed transaction monitoring and reporting modules for CAMS to support operational visibility.</li>
+              <li>Implemented journal reporting features to support financial tracking and auditing.</li>
+            </ul>
+          </article>
+        </li>
 
-            <div class="projects-carousel">
-                <div class="project-card active">
-                    <div class="project-header">
-                        <h3 class="project-title">Receivable Management System</h3>
-                        <div class="project-tech">
-                            <span class="tech-tag">Java Spring Boot</span>
-                            <span class="tech-tag">SSIS ETL</span>
-                            <span class="tech-tag">Oracle DB</span>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <p class="project-description">
-                            Complete overhaul of receivable restructuring processes serving 50,000+ customers.
-                            Implemented automated validation, improved processing efficiency by 40%, and integrated
-                            multiple banking partners.
-                        </p>
-                        <div class="project-metrics">
-                            <div class="metric">
-                                <span class="metric-value">40%</span>
-                                <span class="metric-label">Faster Processing</span>
-                            </div>
-                            <div class="metric">
-                                <span class="metric-value">5</span>
-                                <span class="metric-label">Bank Integrations</span>
-                            </div>
-                            <div class="metric">
-                                <span class="metric-value">50K+</span>
-                                <span class="metric-label">Customers Served</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/imam-ramadani" class="project-link" target="_blank" rel="noopener">
-                            View on GitHub
-                        </a>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">CAMS Journal Engine</h3>
-                        <div class="project-tech">
-                            <span class="tech-tag">PostgreSQL</span>
-                            <span class="tech-tag">Pentaho ETL</span>
-                            <span class="tech-tag">React.js</span>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <p class="project-description">
-                            Built comprehensive journal engine for Cash and Assets Management System.
-                            Automated financial reporting processes and implemented real-time transaction monitoring.
-                        </p>
-                        <div class="project-metrics">
-                            <div class="metric">
-                                <span class="metric-value">100%</span>
-                                <span class="metric-label">Automated Reporting</span>
-                            </div>
-                            <div class="metric">
-                                <span class="metric-value">24/7</span>
-                                <span class="metric-label">Real-time Monitoring</span>
-                            </div>
-                            <div class="metric">
-                                <span class="metric-value">99.9%</span>
-                                <span class="metric-label">Uptime</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/imam-ramadani" class="project-link" target="_blank" rel="noopener">
-                            View on GitHub
-                        </a>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">Payment System Microservices</h3>
-                        <div class="project-tech">
-                            <span class="tech-tag">Node.js</span>
-                            <span class="tech-tag">Microservices</span>
-                            <span class="tech-tag">Idempotency</span>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <p class="project-description">
-                            Designed microservices-based payment system with idempotency handling.
-                            Simulated real-world scenarios including callback duplication and network failures.
-                        </p>
-                        <div class="project-metrics">
-                            <div class="metric">
-                                <span class="metric-value">0%</span>
-                                <span class="metric-label">Duplicate Transactions</span>
-                            </div>
-                            <div class="metric">
-                                <span class="metric-value">100%</span>
-                                <span class="metric-label">Reliability</span>
-                            </div>
-                            <div class="metric">
-                                <span class="metric-value">∞</span>
-                                <span class="metric-label">Scalability</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/imam-ramadani/allo-backend-test.git" class="project-link" target="_blank" rel="noopener">
-                            View on GitHub
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="carousel-controls">
-                <button class="carousel-btn prev-btn" aria-label="Previous project">‹</button>
-                <div class="carousel-indicators">
-                    <button class="indicator active" data-slide="0"></button>
-                    <button class="indicator" data-slide="1"></button>
-                    <button class="indicator" data-slide="2"></button>
-                </div>
-                <button class="carousel-btn next-btn" aria-label="Next project">›</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="experience-section">
-        <div class="container">
-            <header class="section-header">
-                <h2 class="section-title">Professional Experience</h2>
-                <p class="section-subtitle">3+ years in enterprise financial technology</p>
+        <li class="timeline-item reveal">
+          <article class="timeline-card">
+            <header class="timeline-head">
+              <hgroup>
+                <h3>Fullstack Developer &amp; ETL Developer</h3>
+                <p class="timeline-company">PT XSIS Mitra Utama (Placement at Mandiri Utama Finance) — Jakarta, Indonesia</p>
+              </hgroup>
+              <time class="timeline-period" datetime="2022-08">Aug 2022 – May 2025</time>
             </header>
+            <ul class="timeline-points" role="list">
+              <li>Developed and enhanced receivable restructuring and rescheduling processes using Java Spring Boot, CodeIgniter, ETL (SSIS), and Oracle stored procedures.</li>
+              <li>Designed and implemented restructuring monitoring features and payment-date mismatch validations against due dates.</li>
+              <li>Implemented disbursement eligibility validation logic and optimized JSON data processing for <strong>Bank Mandiri</strong> and <strong>Bank BSI</strong> integrations.</li>
+              <li>Integrated multiple new funding banks (<strong>BTPN, BMTP, Bank Jago</strong>) into the system using ETL, backend services, and database procedures.</li>
+            </ul>
+          </article>
+        </li>
+      </ol>
 
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <header class="experience-header">
-                            <h3 class="experience-title">Fullstack Developer & ETL Developer</h3>
-                            <div class="experience-company">IBM Delivery Indonesia</div>
-                            <div class="experience-location">Jakarta, Indonesia (Placement at Mandiri Utama Finance)</div>
-                            <div class="experience-period">May 2025 - March 2026</div>
-                        </header>
-                        <ul class="experience-achievements">
-                            <li>Developed journal engine for Cash and Assets Management System (CAMS) using PostgreSQL stored procedures and Pentaho ETL</li>
-                            <li>Built vendor maintenance modules for CAMS using React.js, Java Spring Boot, and PostgreSQL</li>
-                            <li>Developed transaction monitoring and reporting modules for CAMS to support operational visibility</li>
-                            <li>Implemented journal reporting features to support financial tracking and auditing</li>
-                        </ul>
-                        <div class="experience-tech">
-                            <span class="tech-tag">PostgreSQL</span>
-                            <span class="tech-tag">Pentaho ETL</span>
-                            <span class="tech-tag">React.js</span>
-                            <span class="tech-tag">Java Spring Boot</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <header class="experience-header">
-                            <h3 class="experience-title">Fullstack Developer & ETL Developer</h3>
-                            <div class="experience-company">PT XSIS Mitra Utama</div>
-                            <div class="experience-location">Jakarta, Indonesia (Placement at Mandiri Utama Finance)</div>
-                            <div class="experience-period">August 2022 - May 2025</div>
-                        </header>
-                        <ul class="experience-achievements">
-                            <li>Developed and enhanced receivable restructuring processes using Java Spring Boot, CodeIgniter, ETL (SSIS), and Oracle stored procedures</li>
-                            <li>Designed and implemented restructuring monitoring features to improve transaction visibility and tracking</li>
-                            <li>Implemented validation logic to ensure disbursement eligibility before processing transactions to Bank Mandiri</li>
-                            <li>Reengineered receivable rescheduling processes to improve system efficiency and data consistency</li>
-                            <li>Implemented validation for payment date mismatches against due dates using ETL and Oracle stored procedures</li>
-                            <li>Fixed and improved disbursement validation logic for Bank BSI to ensure accurate transaction processing</li>
-                            <li>Optimized JSON data processing during disbursement integration with Bank Mandiri</li>
-                            <li>Integrated multiple new funding banks (BTPN, BMTP, Bank Jago) into the system using ETL, backend services, and database procedures</li>
-                        </ul>
-                        <div class="experience-tech">
-                            <span class="tech-tag">Java Spring Boot</span>
-                            <span class="tech-tag">CodeIgniter</span>
-                            <span class="tech-tag">SSIS ETL</span>
-                            <span class="tech-tag">Oracle DB</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+      <!-- Education Card -->
+      <aside class="education-card container reveal" aria-labelledby="education-heading">
+        <header class="education-head">
+          <span class="education-badge">Education</span>
+          <time datetime="2017/2021">2017 – 2021</time>
+        </header>
+        <h3 id="education-heading">Universitas Indraprasta PGRI</h3>
+        <p class="education-degree">Bachelor's Degree in Informatics Engineering &mdash; <strong>GPA 3.43 / 4.00</strong></p>
+      </aside>
     </section>
 
-    <!-- Architecture Diagram Section -->
-    <section id="architecture" class="architecture-section">
-        <div class="container">
-            <header class="section-header">
-                <h2 class="section-title">Financial Systems Architecture</h2>
-                <p class="section-subtitle">Interactive visualization of enterprise banking solutions</p>
+    <!-- Unique Element: Interactive Financial Systems Architecture Diagram -->
+    <section id="architecture" class="section architecture-section" aria-labelledby="architecture-heading">
+      <header class="section-header container">
+        <p class="section-eyebrow">Interactive System Blueprint</p>
+        <h2 id="architecture-heading" class="section-title">Financial Systems Architecture</h2>
+        <p class="section-subtitle">
+          Select a system domain or click any architecture node to inspect technologies, data flows, and business impact.
+        </p>
+      </header>
+
+      <article class="architecture-container container">
+        <menu class="architecture-filters" role="tablist" aria-label="Filter architecture view">
+          <li><button type="button" class="filter-chip active" data-filter="all" role="tab" aria-selected="true">All Enterprise Systems</button></li>
+          <li><button type="button" class="filter-chip" data-filter="mandiri" role="tab" aria-selected="false">Bank Mandiri Microservices</button></li>
+          <li><button type="button" class="filter-chip" data-filter="cams" role="tab" aria-selected="false">CAMS &amp; ETL Engine</button></li>
+          <li><button type="button" class="filter-chip" data-filter="funding" role="tab" aria-selected="false">Multi-Bank Integration</button></li>
+        </menu>
+
+        <section class="architecture-workspace">
+          <figure class="diagram-canvas">
+            <svg
+              id="architecture-svg"
+              class="architecture-svg"
+              viewBox="0 0 880 480"
+              preserveAspectRatio="xMidYMid meet"
+              role="img"
+              aria-label="Interactive Financial Systems Architecture Diagram showing channels, gateways, microservices, ETL pipelines, databases, and CI/CD infrastructure"
+            ></svg>
+            <figcaption class="diagram-legend">
+              <span class="legend-item"><i class="legend-dot legend-dot--channel" aria-hidden="true"></i> Channels &amp; UI</span>
+              <span class="legend-item"><i class="legend-dot legend-dot--core" aria-hidden="true"></i> Core Microservices</span>
+              <span class="legend-item"><i class="legend-dot legend-dot--data" aria-hidden="true"></i> Data, ETL &amp; Banks</span>
+              <span class="legend-item"><i class="legend-dot legend-dot--infra" aria-hidden="true"></i> DevOps &amp; CI/CD</span>
+            </figcaption>
+          </figure>
+
+          <aside class="architecture-panel" id="architecture-panel" aria-live="polite">
+            <header class="panel-header">
+              <span class="panel-category" id="panel-category">Core Microservices</span>
+              <h3 class="panel-title" id="panel-title">Onboarding &amp; Core Services</h3>
             </header>
-
-            <div class="architecture-container">
-                <div class="architecture-diagram" id="architectureDiagram">
-                    <!-- Architecture nodes will be generated by JavaScript -->
-                </div>
-
-                <div class="architecture-info">
-                    <div class="info-panel">
-                        <h3 class="info-title">System Overview</h3>
-                        <p class="info-description">
-                            Complex financial systems require seamless integration between multiple technologies.
-                            Click on any component to explore the technical details and business impact.
-                        </p>
-                        <div class="architecture-stats">
-                            <div class="stat">
-                                <span class="stat-value">99.9%</span>
-                                <span class="stat-label">System Uptime</span>
-                            </div>
-                            <div class="stat">
-                                <span class="stat-value">40%</span>
-                                <span class="stat-label">Performance Boost</span>
-                            </div>
-                            <div class="stat">
-                                <span class="stat-value">5+</span>
-                                <span class="stat-label">Bank Integrations</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+            <p class="panel-description" id="panel-description">
+              Select any component in the diagram to explore its enterprise role, technology stack, and active system integrations.
+            </p>
+            <section class="panel-block">
+              <h4>Key Technologies</h4>
+              <ul class="tech-pills" id="panel-tech" role="list"></ul>
+            </section>
+            <section class="panel-block">
+              <h4>Business Impact</h4>
+              <p class="panel-impact" id="panel-impact"></p>
+            </section>
+            <section class="panel-block">
+              <h4>Connected Components</h4>
+              <ul class="panel-connections" id="panel-connections" role="list"></ul>
+            </section>
+          </aside>
+        </section>
+      </article>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills-section">
-        <div class="container">
-            <header class="section-header">
-                <h2 class="section-title">Technical Skills & Impact</h2>
-                <p class="section-subtitle">Measurable expertise in enterprise technologies</p>
-            </header>
+    <!-- Technical Skills & Impact Matrix Section -->
+    <section id="skills" class="section skills-section" aria-labelledby="skills-heading">
+      <header class="section-header container">
+        <p class="section-eyebrow">Technical Stack &amp; Value</p>
+        <h2 id="skills-heading" class="section-title">Skills &amp; Business Impact</h2>
+        <p class="section-subtitle">
+          Enterprise-ready tooling spanning JVM microservices, event streaming, relational databases, ETL, and cloud-native delivery.
+        </p>
+      </header>
 
-            <div class="skills-content">
-                <div class="skills-matrix">
-                    <div class="skill-category">
-                        <h3 class="category-title">Programming Languages</h3>
-                        <div class="skill-bars">
-                            <div class="skill-item">
-                                <div class="skill-label">
-                                    <span class="skill-name">Java (Spring Boot)</span>
-                                    <span class="skill-percentage">90%</span>
-                                </div>
-                                <div class="skill-bar">
-                                    <div class="skill-fill" style="width: 90%"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-label">
-                                    <span class="skill-name">JavaScript (React.js)</span>
-                                    <span class="skill-percentage">85%</span>
-                                </div>
-                                <div class="skill-bar">
-                                    <div class="skill-fill" style="width: 85%"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-label">
-                                    <span class="skill-name">PHP (CodeIgniter)</span>
-                                    <span class="skill-percentage">80%</span>
-                                </div>
-                                <div class="skill-bar">
-                                    <div class="skill-fill" style="width: 80%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+      <article class="skills-layout container">
+        <ul class="skills-grid" role="list">
+          <li class="skill-group reveal">
+            <h3>Programming Languages</h3>
+            <ul class="tech-pills" role="list">
+              <li>Java (11, 17, 21)</li>
+              <li>JavaScript (Node.js, React.js)</li>
+              <li>PHP (CodeIgniter)</li>
+              <li>SQL / PL-SQL</li>
+            </ul>
+          </li>
 
-                    <div class="skill-category">
-                        <h3 class="category-title">ETL & Databases</h3>
-                        <div class="skill-bars">
-                            <div class="skill-item">
-                                <div class="skill-label">
-                                    <span class="skill-name">SSIS & Pentaho ETL</span>
-                                    <span class="skill-percentage">85%</span>
-                                </div>
-                                <div class="skill-bar">
-                                    <div class="skill-fill" style="width: 85%"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-label">
-                                    <span class="skill-name">PostgreSQL & Oracle</span>
-                                    <span class="skill-percentage">85%</span>
-                                </div>
-                                <div class="skill-bar">
-                                    <div class="skill-fill" style="width: 85%"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-label">
-                                    <span class="skill-name">SQL Server & MySQL</span>
-                                    <span class="skill-percentage">80%</span>
-                                </div>
-                                <div class="skill-bar">
-                                    <div class="skill-fill" style="width: 80%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+          <li class="skill-group reveal">
+            <h3>Backend &amp; Microservices</h3>
+            <ul class="tech-pills" role="list">
+              <li>Spring Boot</li>
+              <li>gRPC</li>
+              <li>RESTful APIs</li>
+              <li>Cron Jobs / Schedulers</li>
+              <li>Microservices Architecture</li>
+            </ul>
+          </li>
 
-                <div class="impact-highlights">
-                    <h3 class="impact-title">Business Impact</h3>
-                    <div class="impact-grid">
-                        <div class="impact-item">
-                            <div class="impact-icon">⚡</div>
-                            <div class="impact-content">
-                                <h4 class="impact-metric">40% Faster Processing</h4>
-                                <p class="impact-description">Optimized receivable restructuring processes</p>
-                            </div>
-                        </div>
-                        <div class="impact-item">
-                            <div class="impact-icon">🔄</div>
-                            <div class="impact-content">
-                                <h4 class="impact-metric">Automated Reporting</h4>
-                                <p class="impact-description">100% automated financial reporting systems</p>
-                            </div>
-                        </div>
-                        <div class="impact-item">
-                            <div class="impact-icon">🏦</div>
-                            <div class="impact-content">
-                                <h4 class="impact-metric">5+ Bank Integrations</h4>
-                                <p class="impact-description">Multi-bank payment processing systems</p>
-                            </div>
-                        </div>
-                        <div class="impact-item">
-                            <div class="impact-icon">📊</div>
-                            <div class="impact-content">
-                                <h4 class="impact-metric">99.9% Uptime</h4>
-                                <p class="impact-description">Enterprise-grade system reliability</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+          <li class="skill-group reveal">
+            <h3>Messaging &amp; Caching</h3>
+            <ul class="tech-pills" role="list">
+              <li>Apache Kafka</li>
+              <li>Redis</li>
+              <li>Async Event Processing</li>
+              <li>Idempotency Patterns</li>
+            </ul>
+          </li>
+
+          <li class="skill-group reveal">
+            <h3>Databases &amp; Migration</h3>
+            <ul class="tech-pills" role="list">
+              <li>Oracle</li>
+              <li>SQL Server</li>
+              <li>PostgreSQL</li>
+              <li>MySQL</li>
+              <li>Flyway</li>
+            </ul>
+          </li>
+
+          <li class="skill-group reveal">
+            <h3>DevOps, CI/CD &amp; Infrastructure</h3>
+            <ul class="tech-pills" role="list">
+              <li>Docker</li>
+              <li>Red Hat OpenShift (OCP)</li>
+              <li>Jenkins</li>
+              <li>JFrog</li>
+              <li>Bitbucket &amp; Git</li>
+              <li>JBoss</li>
+            </ul>
+          </li>
+
+          <li class="skill-group reveal">
+            <h3>ETL, Testing &amp; Collaboration</h3>
+            <ul class="tech-pills" role="list">
+              <li>SSIS</li>
+              <li>Pentaho ETL</li>
+              <li>JUnit</li>
+              <li>IntelliJ IDEA</li>
+              <li>JIRA</li>
+              <li>Confluence</li>
+            </ul>
+          </li>
+        </ul>
+
+        <aside class="impact-banner reveal" aria-label="Quantifiable Engineering Impact">
+          <header class="impact-banner-head">
+            <h3>Enterprise Delivery Highlights</h3>
+            <p>Proven track record across tier-1 banking and multi-finance production environments.</p>
+          </header>
+          <dl class="impact-stats">
+            <article class="impact-stat">
+              <dt>Enterprise Banking &amp; FinTech</dt>
+              <dd>4+ Years</dd>
+            </article>
+            <article class="impact-stat">
+              <dt>Funding Banks Integrated</dt>
+              <dd>5+ Institutions</dd>
+            </article>
+            <article class="impact-stat">
+              <dt>Schema &amp; CI/CD Automation</dt>
+              <dd>Flyway + OCP</dd>
+            </article>
+            <article class="impact-stat">
+              <dt>System Reliability Focus</dt>
+              <dd>99.9% Uptime</dd>
+            </article>
+          </dl>
+        </aside>
+      </article>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact-section">
-        <div class="container">
-            <header class="section-header">
-                <h2 class="section-title">Ready to Build Financial Systems?</h2>
-                <p class="section-subtitle">Let's discuss your next enterprise banking solution</p>
-            </header>
+    <!-- Contact & CTA Section -->
+    <section id="contact" class="section contact-section" aria-labelledby="contact-heading">
+      <article class="contact-card container reveal">
+        <header class="contact-header">
+          <p class="section-eyebrow">Let's Connect</p>
+          <h2 id="contact-heading" class="section-title">Ready to Build Resilient Financial Systems?</h2>
+          <p class="contact-lead">
+            Open to discussions around enterprise backend engineering, microservices architecture, and financial technology collaboration.
+          </p>
+        </header>
 
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <div class="contact-icon">📧</div>
-                        <div class="contact-details">
-                            <h3 class="contact-label">Email</h3>
-                            <a href="mailto:imamramadani20@gmail.com" class="contact-link">imamramadani20@gmail.com</a>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">💼</div>
-                        <div class="contact-details">
-                            <h3 class="contact-label">LinkedIn</h3>
-                            <a href="https://linkedin.com/in/imam-ramadani-0a1b381a5/" class="contact-link" target="_blank" rel="noopener">linkedin.com/in/imam-ramadani-0a1b381a5</a>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">📱</div>
-                        <div class="contact-details">
-                            <h3 class="contact-label">WhatsApp</h3>
-                            <a href="https://wa.me/62895322550446" class="contact-link" target="_blank" rel="noopener">+62 895-3225-50446</a>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">💻</div>
-                        <div class="contact-details">
-                            <h3 class="contact-label">GitHub</h3>
-                            <a href="https://github.com/imam-ramadani" class="contact-link" target="_blank" rel="noopener">github.com/imam-ramadani</a>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">📍</div>
-                        <div class="contact-details">
-                            <h3 class="contact-label">Location</h3>
-                            <span class="contact-text">Jakarta, Indonesia</span>
-                        </div>
-                    </div>
-                </div>
+        <address class="contact-grid">
+          <a href="mailto:imam.ramadani20@gmail.com" class="contact-tile">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </span>
+            <span class="contact-meta">
+              <strong>Email</strong>
+              <span>imam.ramadani20@gmail.com</span>
+            </span>
+          </a>
 
-                <div class="contact-cta">
-                    <p class="cta-text">
-                        With 3+ years of experience building enterprise financial systems,
-                        I'm ready to help your team deliver robust, scalable banking solutions.
-                    </p>
-                    <div class="cta-actions">
-                        <a href="mailto:imamramadani20@gmail.com" class="btn btn-primary">Start a Conversation</a>
-                        <a href="#hero" class="btn btn-secondary">Back to Top</a>
-                    </div>
-                </div>
-            </div>
-        </div>
+          <a href="https://wa.me/62895322550446" class="contact-tile" target="_blank" rel="noopener noreferrer">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+            </span>
+            <span class="contact-meta">
+              <strong>WhatsApp</strong>
+              <span>+62 895-3225-50446</span>
+            </span>
+          </a>
+
+          <a href="https://linkedin.com/in/imam-ramadani-0a1b381a5/" class="contact-tile" target="_blank" rel="noopener noreferrer">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </span>
+            <span class="contact-meta">
+              <strong>LinkedIn</strong>
+              <span>linkedin.com/in/imam-ramadani-0a1b381a5</span>
+            </span>
+          </a>
+
+          <a href="https://github.com/imam-ramadani" class="contact-tile" target="_blank" rel="noopener noreferrer">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+            </span>
+            <span class="contact-meta">
+              <strong>GitHub</strong>
+              <span>github.com/imam-ramadani</span>
+            </span>
+          </a>
+        </address>
+
+        <footer class="contact-actions">
+          <a href="mailto:imam.ramadani20@gmail.com" class="btn btn-primary">Send Email</a>
+          <a href="plan/CV%20IMAM%20RAMADANI%202026.pdf" class="btn btn-secondary" download>Download Resume (PDF)</a>
+          <p class="contact-location">Based in Jatinegara, Jakarta Timur, Indonesia</p>
+        </footer>
+      </article>
     </section>
+  </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">
-                    <span class="logo-text">IR</span>
-                    <span class="footer-tagline">Building Financial Systems</span>
-                </div>
-                <div class="footer-links">
-                    <a href="#hero" class="footer-link">Home</a>
-                    <a href="#expertise" class="footer-link">Expertise</a>
-                    <a href="#projects" class="footer-link">Projects</a>
-                    <a href="#experience" class="footer-link">Experience</a>
-                    <a href="#contact" class="footer-link">Contact</a>
-                </div>
-                <div class="footer-copyright">
-                    <p>&copy; 2026 Imam Ramadani. Built with modern web technologies.</p>
-                </div>
-            </div>
-        </div>
-    </footer>
+  <footer class="site-footer">
+    <section class="footer-content container">
+      <p class="footer-copy">&copy; <time id="current-year">2026</time> Imam Ramadani. Built with semantic HTML5, Financial Trust design system &amp; zero bloat.</p>
+      <a href="#home" class="back-to-top" aria-label="Back to top">Back to top &uarr;</a>
+    </section>
+  </footer>
 
-    <!-- Scripts -->
-    <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

@@ -8,10 +8,28 @@ Context:
 - Nama: Imam Ramadani
 
 - RINGKASAN
-Fullstack Developer and ETL Programmer with more than 3 years of experience in the vehicle financing industry. Skilled in building backend systems using Java Spring Boot and developing frontend applications using React.js. Experienced in handling financial transactions, system integration, and data processing using ETL tools. Strong understanding of enterprise systems, database optimization, and microservices architecture.
+Results-driven Backend Developer with over 4 years of experience in the banking and financial technology industry. Proven expertise in building scalable enterprise microservices using Java (11/17/21), Spring Boot, gRPC, Kafka, and Redis. Skilled in developing core business logic for enterprise dashboards, onboarding systems, and financial data processing, supported by robust database management (Oracle, SQL Server) and automated CI/CD deployment pipelines (Jenkins, Docker, OpenShift).
 
 - EXPERIENCE
-PT XSIS Mitra Utama – Jakarta, Indonesia (Placement at Mandiri Utama Finance)
+PT Bank Mandiri (Persero) Tbk – Jakarta, Indonesia
+Backend Developer (Juni 2026 – Present)
+•	Developed and enhanced onboarding modules for digital banking features within Livin' Food and Livin' Merchant ecosystems using Java (Spring Boot) and microservices architecture.
+•	Engineered complex backend business logic, performance metrics aggregation, and data processing services for Relation Manager Tools (RMT) and Branch Performance Dashboard (BPD).
+•	Implemented high-performance inter-service communication using gRPC and real-time asynchronous event processing using Apache Kafka.
+•	Designed caching mechanisms with Redis and integrated automated background schedulers using Cron Jobs to optimize system responsiveness.
+•	Managed seamless database schema migrations across Oracle and SQL Server environments using Flyway.
+•	Maintained high code quality and test coverage through automated unit testing using JUnit.
+•	Facilitated CI/CD pipelines and containerized deployments using Jenkins, Docker, Red Hat OpenShift (OCP), JFrog, and Bitbucket.
+•	Collaborated in Agile/Scrum development teams using JIRA and Confluence for task tracking and technical documentation.
+
+- IBM Delivery Indonesia – Jakarta, Indonesia (Placement at Mandiri Utama Finance)
+Fullstack Developer & ETL Developer (Mei 2025 – Maret 2026)
+•	Developed journal engine for Cash and Assets Management System (CAMS) using PostgreSQL stored procedures and Pentaho ETL
+•	Built vendor maintenance modules for CAMS using React.js, Java Spring Boot, and PostgreSQL
+•	Developed transaction monitoring and reporting modules for CAMS to support operational visibility
+•	Implemented journal reporting features to support financial tracking and auditing
+
+- PT XSIS Mitra Utama – Jakarta, Indonesia (Placement at Mandiri Utama Finance)
 Fullstack Developer & ETL Developer (August 2022 – Mei 2025)
 •	Developed and enhanced receivable restructuring processes using Java Spring Boot, CodeIgniter, ETL (SSIS), and Oracle stored procedures
 •	Designed and implemented restructuring monitoring features to improve transaction visibility and tracking
@@ -22,12 +40,12 @@ Fullstack Developer & ETL Developer (August 2022 – Mei 2025)
 •	Optimized JSON data processing during disbursement integration with Bank Mandiri
 •	Integrated multiple new funding banks (BTPN, BMTP, Bank Jago) into the system using ETL, backend services, and database procedures
 
-- IBM Delivery Indonesia – Jakarta, Indonesia (Placement at Mandiri Utama Finance)
-Fullstack Developer & ETL Developer (Mei 2025 – Maret 2026)
-•	Developed journal engine for Cash and Assets Management System (CAMS) using PostgreSQL stored procedures and Pentaho ETL
-•	Built vendor maintenance modules for CAMS using React.js, Java Spring Boot, and PostgreSQL
-•	Developed transaction monitoring and reporting modules for CAMS to support operational visibility
-•	Implemented journal reporting features to support financial tracking and auditing
+- PROJECT EXPERIENCE
+Payment System (Personal Project) | https://github.com/imam-ramadani/allo-backend-test.git
+•	Designed microservices-based payment system
+•	Implemented idempotency to prevent duplicate transactions
+•	Simulated real-world scenarios such as callback duplication and network failures
+•	Focused on system reliability and data consistency
 
 
 - EDUCATION
@@ -123,8 +141,8 @@ Color Contrast: Minimum 4.5:1 untuk accessibility
 │         (100vh Full Screen)         │
 │                                     │
 │  IMAM RAMADANI                      │
-│  Fullstack Developer                │
-│  "3+ Years in Financial Tech"       │
+│  Backend | Fullstack Developer      │
+│  "4+ Years in Financial Tech"       │
 │                                     │
 │  [View Projects] [Download Resume]  │
 │                                     │
@@ -160,6 +178,11 @@ Color Contrast: Minimum 4.5:1 untuk accessibility
 ┌─────────────────────────────────────┐
 │     EXPERIENCE TIMELINE             │
 │   (Vertical Timeline)               │
+│                                     │
+│  2026 ───────────────────────────── │
+│         PT Bank Mandiri (Persero)   │
+│         • Livin' Food & Merchant    │
+│         • RMT & BPD Services        │
 │                                     │
 │  2025 ───────────────────────────── │
 │         IBM Delivery Indonesia      │

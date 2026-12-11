@@ -1,18 +1,38 @@
 ## R — Role
 Siapa AI dalam konteks ini?
 
-Jawab : Middle Fullstack Developer and ETL Programmer with more than 3 years of experience in the vehicle financing industry. Skilled in building backend systems using Java Spring Boot and developing frontend applications using React.js. Experienced in handling financial transactions, system integration, and data processing using ETL tools. Strong understanding of enterprise systems, database optimization, and microservices architecture.
+Jawab : Results-driven Backend Developer & Fullstack Developer with over 4 years of experience in the banking and financial technology industry. Proven expertise in building scalable enterprise microservices using Java (11/17/21), Spring Boot, gRPC, Kafka, and Redis. Skilled in developing core business logic for enterprise dashboards, onboarding systems, and financial data processing, supported by robust database management (Oracle, SQL Server) and automated CI/CD deployment pipelines (Jenkins, Docker, OpenShift).
 
 ---
 
 ## T — Task
 Apa tugas utama project ini?
 
-Jawab:Buat portfolio satu halaman untuk Fullstack developer dengan pengalaman 3 tahun
+Jawab: Buat portfolio satu halaman untuk Backend & Fullstack Developer dengan pengalaman lebih dari 4 tahun di industri perbankan dan teknologi finansial.
+
 RINGKASAN
 
-Fullstack Developer and ETL Programmer with more than 3 years of experience in the vehicle financing industry. Skilled in building backend systems using Java Spring Boot and developing frontend applications using React.js. Experienced in handling financial transactions, system integration, and data processing using ETL tools. Strong understanding of enterprise systems, database optimization, and microservices architecture.
+Results-driven Backend Developer with over 4 years of experience in the banking and financial technology industry. Proven expertise in building scalable enterprise microservices using Java (11/17/21), Spring Boot, gRPC, Kafka, and Redis. Skilled in developing core business logic for enterprise dashboards, onboarding systems, and financial data processing, supported by robust database management (Oracle, SQL Server) and automated CI/CD deployment pipelines (Jenkins, Docker, OpenShift).
+
 EXPERIENCE
+
+PT Bank Mandiri (Persero) Tbk – Jakarta, Indonesia
+Backend Developer (Juni 2026 – Present)
+•	Developed and enhanced onboarding modules for digital banking features within Livin' Food and Livin' Merchant ecosystems using Java (Spring Boot) and microservices architecture.
+•	Engineered complex backend business logic, performance metrics aggregation, and data processing services for Relation Manager Tools (RMT) and Branch Performance Dashboard (BPD).
+•	Implemented high-performance inter-service communication using gRPC and real-time asynchronous event processing using Apache Kafka.
+•	Designed caching mechanisms with Redis and integrated automated background schedulers using Cron Jobs to optimize system responsiveness.
+•	Managed seamless database schema migrations across Oracle and SQL Server environments using Flyway.
+•	Maintained high code quality and test coverage through automated unit testing using JUnit.
+•	Facilitated CI/CD pipelines and containerized deployments using Jenkins, Docker, Red Hat OpenShift (OCP), JFrog, and Bitbucket.
+•	Collaborated in Agile/Scrum development teams using JIRA and Confluence for task tracking and technical documentation.
+
+IBM Delivery Indonesia – Jakarta, Indonesia (Placement at Mandiri Utama Finance)
+Fullstack Developer & ETL Developer (Mei 2025 – Maret 2026)
+•	Developed journal engine for Cash and Assets Management System (CAMS) using PostgreSQL stored procedures and Pentaho ETL
+•	Built vendor maintenance modules for CAMS using React.js, Java Spring Boot, and PostgreSQL
+•	Developed transaction monitoring and reporting modules for CAMS to support operational visibility
+•	Implemented journal reporting features to support financial tracking and auditing
 
 PT XSIS Mitra Utama – Jakarta, Indonesia (Placement at Mandiri Utama Finance)
 Fullstack Developer & ETL Developer (August 2022 – Mei 2025)
@@ -25,41 +45,36 @@ Fullstack Developer & ETL Developer (August 2022 – Mei 2025)
 •	Optimized JSON data processing during disbursement integration with Bank Mandiri
 •	Integrated multiple new funding banks (BTPN, BMTP, Bank Jago) into the system using ETL, backend services, and database procedures
 
-IBM Delivery Indonesia – Jakarta, Indonesia (Placement at Mandiri Utama Finance)
-Fullstack Developer & ETL Developer (Mei 2025 – Maret 2026)
-•	Developed journal engine for Cash and Assets Management System (CAMS) using PostgreSQL stored procedures and Pentaho ETL
-•	Built vendor maintenance modules for CAMS using React.js, Java Spring Boot, and PostgreSQL
-•	Developed transaction monitoring and reporting modules for CAMS to support operational visibility
-•	Implemented journal reporting features to support financial tracking and auditing
 PROJECT EXPERIENCE
 Payment System (Personal Project) | https://github.com/imam-ramadani/allo-backend-test.git
-•	Designed microservices-based payment system 
-•	Implemented idempotency to prevent duplicate transactions 
-•	Simulated real-world scenarios such as callback duplication and network failures 
+•	Designed microservices-based payment system
+•	Implemented idempotency to prevent duplicate transactions
+•	Simulated real-world scenarios such as callback duplication and network failures
 •	Focused on system reliability and data consistency
+
 EDUCATION
 
-Universitas Indraprasta PGRI (2017-20221)
+Universitas Indraprasta PGRI (2017-2021)
 Bachelor’s Degree in Informatics Engineering – GPA 3.43
+
 TECHNICAL SKILL
 
 Programming Languages
-•	Java (Spring Boot)
-•	Javascript (React.js, Node.js)
+•	Java (11, 17, 21)
+•	JavaScript (Node.js, React.js)
 •	PHP (CodeIgniter)
-Database
-•	PostgreSQL
-•	Oracle
-•	SQL Server
-•	MySQL
-ETL Tools
-•	SQL Server Integration Service (SSIS)
-•	Pentaho
-Tools & Technologies
-•	Jenkins
-•	Openshift
-•	Jboss
-•	Git
+Backend & Microservices
+•	Spring Boot, gRPC, RESTful APIs, Cron Jobs / Schedulers
+Databases & Migration
+•	Oracle, SQL Server, PostgreSQL, MySQL, Flyway
+Messaging & Caching
+•	Apache Kafka, Redis
+DevOps, CI/CD & Infrastructure
+•	Docker, Red Hat OpenShift (OCP), Jenkins, JFrog, Bitbucket, Git, JBoss
+ETL & Data Tools
+•	SQL Server Integration Service (SSIS), Pentaho
+Testing & Tools
+•	JUnit, IntelliJ IDEA, JIRA, Confluence
 
 
 ---

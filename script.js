@@ -1,579 +1,612 @@
-/**
- * Imam Ramadani Portfolio - Interactive JavaScript
- * Financial Systems Architecture & Fullstack Development
- */
+/* ==========================================================================
+   Imam Ramadani Portfolio — Interactive Application Logic
+   Theme persistence, Mobile Nav, Projects Carousel, SVG Architecture Diagram
+   ========================================================================== */
 
-// ===== DOM CONTENT LOADED =====
-document.addEventListener('DOMContentLoaded', function() {
-    initTheme();
-    initMobileMenu();
-    initProjectCarousel();
-    initArchitectureDiagram();
-    initSmoothScrolling();
-    initScrollAnimations();
-    initContactForm();
-});
+(function () {
+  'use strict';
 
-// ===== THEME MANAGEMENT =====
-function initTheme() {
-    const themeToggle = document.querySelector('.theme-toggle');
-    const html = document.documentElement;
+  const SVG_NS = 'http://www.w3.org/2000/svg';
 
-    // Check for saved theme preference or default to light mode
-    const currentTheme = localStorage.getItem('theme') || 'light';
-    html.setAttribute('data-theme', currentTheme);
+  /* ------------------------------------------------------------------------
+     1. Enterprise Financial Systems Architecture Dataset (CV 2026)
+     ------------------------------------------------------------------------ */
+  const architectureData = {
+    nodes: [
+      {
+        id: 'livin',
+        title: "Livin' Ecosystem",
+        subtitle: "Livin' Food · Merchant",
+        category: 'Channels & UI',
+        categoryColor: '#2563EB',
+        domains: ['all', 'mandiri'],
+        x: 160,
+        y: 68,
+        description:
+          "Customer and merchant-facing digital banking channels within PT Bank Mandiri's Livin' Food and Livin' Merchant ecosystems.",
+        technologies: ["Livin' Food", "Livin' Merchant", 'RESTful APIs', 'Digital Onboarding'],
+        impact: 'Streamlined merchant & food partner onboarding journeys at national banking scale.'
+      },
+      {
+        id: 'dashboards',
+        title: 'RMT & BPD Analytics',
+        subtitle: 'Enterprise Dashboards',
+        category: 'Channels & UI',
+        categoryColor: '#2563EB',
+        domains: ['all', 'mandiri'],
+        x: 440,
+        y: 68,
+        description:
+          'Relation Manager Tools (RMT) and Branch Performance Dashboard (BPD) powered by complex backend metrics aggregation services.',
+        technologies: ['Performance Aggregation', 'RESTful APIs', 'Redis Cache', 'Cron Jobs'],
+        impact: 'Delivered responsive branch KPI visibility and real-time operational metrics for Bank Mandiri teams.'
+      },
+      {
+        id: 'cams-ui',
+        title: 'CAMS React Portal',
+        subtitle: 'Vendor · Audit UI',
+        category: 'Channels & UI',
+        categoryColor: '#2563EB',
+        domains: ['all', 'cams'],
+        x: 720,
+        y: 68,
+        description:
+          'Cash & Assets Management System (CAMS) frontend and operational reporting modules for vendor maintenance and financial auditing.',
+        technologies: ['React.js', 'JavaScript ES6+', 'Transaction Monitoring', 'Audit Reporting'],
+        impact: 'Enhanced operational visibility, vendor governance, and financial audit readiness at Mandiri Utama Finance.'
+      },
+      {
+        id: 'onboarding',
+        title: 'Core Microservices',
+        subtitle: 'Java 17/21 · Spring Boot',
+        category: 'Core Microservices',
+        categoryColor: '#D4AF37',
+        domains: ['all', 'mandiri', 'funding'],
+        x: 160,
+        y: 222,
+        description:
+          'Scalable Java (11/17/21) Spring Boot microservices implementing onboarding workflows, disbursement validation, and receivable restructuring logic.',
+        technologies: ['Java 11/17/21', 'Spring Boot', 'JUnit', 'Idempotency', 'CodeIgniter'],
+        impact: 'High-reliability core business logic backed by automated JUnit test coverage and idempotent transaction processing.'
+      },
+      {
+        id: 'grpc-kafka',
+        title: 'gRPC · Kafka · Redis',
+        subtitle: 'Event Bus & Cache',
+        category: 'Core Microservices',
+        categoryColor: '#D4AF37',
+        domains: ['all', 'mandiri'],
+        x: 440,
+        y: 222,
+        description:
+          'High-throughput inter-service communication with gRPC, real-time asynchronous event streaming via Apache Kafka, Redis caching, and Cron Job schedulers.',
+        technologies: ['gRPC', 'Apache Kafka', 'Redis', 'Cron Jobs / Schedulers'],
+        impact: 'Maximized system responsiveness and decoupled real-time event processing across banking microservices.'
+      },
+      {
+        id: 'etl-journal',
+        title: 'ETL & Journal Engine',
+        subtitle: 'Pentaho · SSIS · PL/SQL',
+        category: 'Data, ETL & Banks',
+        categoryColor: '#059669',
+        domains: ['all', 'cams', 'funding'],
+        x: 720,
+        y: 222,
+        description:
+          'Automated journal processing engine for CAMS and receivable rescheduling / payment-date mismatch validation pipelines using Pentaho, SSIS, and stored procedures.',
+        technologies: ['Pentaho ETL', 'SSIS', 'PostgreSQL Stored Procs', 'Oracle PL/SQL'],
+        impact: 'Automated daily financial journaling, audit reporting, and disbursement accuracy across multi-finance operations.'
+      },
+      {
+        id: 'databases',
+        title: 'Enterprise Databases',
+        subtitle: 'Oracle · SQL Server · PG',
+        category: 'Data, ETL & Banks',
+        categoryColor: '#059669',
+        domains: ['all', 'mandiri', 'cams', 'funding'],
+        x: 160,
+        y: 378,
+        description:
+          'Multi-engine relational data tier managing core banking, CAMS journals, and receivable records with versioned schema migrations via Flyway.',
+        technologies: ['Oracle', 'SQL Server', 'PostgreSQL', 'MySQL', 'Flyway'],
+        impact: 'Consistent, auditable database schema evolution and high-performance query execution.'
+      },
+      {
+        id: 'funding-banks',
+        title: 'Multi-Bank Funding',
+        subtitle: 'Mandiri · BSI · BTPN · Jago',
+        category: 'Data, ETL & Banks',
+        categoryColor: '#059669',
+        domains: ['all', 'funding'],
+        x: 440,
+        y: 378,
+        description:
+          'Disbursement eligibility validation, optimized JSON integration, and funding partner onboarding across Bank Mandiri, Bank BSI, BTPN, BMTP, and Bank Jago.',
+        technologies: ['JSON Optimization', 'Disbursement Validation', 'Bank APIs', 'ETL Sync'],
+        impact: 'Successfully integrated 5+ funding bank institutions with strict disbursement eligibility validation.'
+      },
+      {
+        id: 'cicd-cloud',
+        title: 'CI/CD & OpenShift',
+        subtitle: 'Docker · Jenkins · OCP',
+        category: 'DevOps & CI/CD',
+        categoryColor: '#8B5CF6',
+        domains: ['all', 'mandiri', 'cams'],
+        x: 720,
+        y: 378,
+        description:
+          'Containerized enterprise delivery pipelines using Jenkins, Docker, Red Hat OpenShift (OCP), JFrog artifact registry, Bitbucket, JIRA, and Confluence.',
+        technologies: ['Docker', 'Red Hat OpenShift (OCP)', 'Jenkins', 'JFrog', 'Bitbucket', 'JIRA & Confluence'],
+        impact: 'Repeatable, automated containerized deployments across Agile/Scrum banking engineering squads.'
+      }
+    ],
+    edges: [
+      { from: 'livin', to: 'onboarding', domains: ['all', 'mandiri'] },
+      { from: 'dashboards', to: 'grpc-kafka', domains: ['all', 'mandiri'] },
+      { from: 'cams-ui', to: 'etl-journal', domains: ['all', 'cams'] },
+      { from: 'cams-ui', to: 'onboarding', domains: ['all', 'cams'] },
+      { from: 'onboarding', to: 'grpc-kafka', domains: ['all', 'mandiri'] },
+      { from: 'onboarding', to: 'databases', domains: ['all', 'mandiri', 'cams', 'funding'] },
+      { from: 'onboarding', to: 'funding-banks', domains: ['all', 'funding'] },
+      { from: 'grpc-kafka', to: 'databases', domains: ['all', 'mandiri'] },
+      { from: 'etl-journal', to: 'databases', domains: ['all', 'cams', 'funding'] },
+      { from: 'etl-journal', to: 'funding-banks', domains: ['all', 'funding'] },
+      { from: 'cicd-cloud', to: 'onboarding', domains: ['all', 'mandiri'] },
+      { from: 'cicd-cloud', to: 'grpc-kafka', domains: ['all', 'mandiri'] },
+      { from: 'cicd-cloud', to: 'etl-journal', domains: ['all', 'cams'] }
+    ]
+  };
 
-    themeToggle.addEventListener('click', function() {
-        const currentTheme = html.getAttribute('data-theme');
-        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+  /* ------------------------------------------------------------------------
+     2. Theme Management (Light / Dark Mode)
+     ------------------------------------------------------------------------ */
+  function initTheme() {
+    const toggleBtn = document.getElementById('theme-toggle');
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (!toggleBtn) return;
 
-        html.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-
-        // Add transition class for smooth theme change
-        document.body.classList.add('theme-transition');
-        setTimeout(() => {
-            document.body.classList.remove('theme-transition');
-        }, 300);
-    });
-}
-
-// ===== MOBILE MENU =====
-function initMobileMenu() {
-    const mobileToggle = document.querySelector('.mobile-menu-toggle');
-    const navMenu = document.querySelector('.nav-menu');
-
-    if (!mobileToggle || !navMenu) return;
-
-    mobileToggle.addEventListener('click', function() {
-        const isExpanded = this.getAttribute('aria-expanded') === 'true';
-        this.setAttribute('aria-expanded', !isExpanded);
-        navMenu.classList.toggle('active');
-    });
-
-    // Close mobile menu when clicking on a link
-    navMenu.addEventListener('click', function(e) {
-        if (e.target.classList.contains('nav-link')) {
-            mobileToggle.setAttribute('aria-expanded', 'false');
-            navMenu.classList.remove('active');
-        }
-    });
-}
-
-// ===== PROJECT CAROUSEL =====
-function initProjectCarousel() {
-    const carousel = document.querySelector('.projects-carousel');
-    const cards = document.querySelectorAll('.project-card');
-    const indicators = document.querySelectorAll('.indicator');
-    const prevBtn = document.querySelector('.prev-btn');
-    const nextBtn = document.querySelector('.next-btn');
-
-    if (!carousel || cards.length === 0) return;
-
-    let currentIndex = 0;
-
-    function showCard(index) {
-        // Hide all cards
-        cards.forEach(card => card.classList.remove('active'));
-        indicators.forEach(indicator => indicator.classList.remove('active'));
-
-        // Show current card
-        cards[index].classList.add('active');
-        indicators[index].classList.add('active');
-
-        currentIndex = index;
+    function applyTheme(theme, persist) {
+      document.documentElement.setAttribute('data-theme', theme);
+      toggleBtn.setAttribute('aria-pressed', String(theme === 'dark'));
+      if (metaTheme) {
+        metaTheme.setAttribute('content', theme === 'dark' ? '#0B1120' : '#0F172A');
+      }
+      if (persist) {
+        localStorage.setItem('theme', theme);
+      }
     }
 
-    function nextCard() {
-        const nextIndex = (currentIndex + 1) % cards.length;
-        showCard(nextIndex);
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+    applyTheme(currentTheme, false);
+
+    toggleBtn.addEventListener('click', function () {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next, true);
+    });
+
+    if (window.matchMedia) {
+      const media = window.matchMedia('(prefers-color-scheme: dark)');
+      media.addEventListener('change', function (event) {
+        if (!localStorage.getItem('theme')) {
+          applyTheme(event.matches ? 'dark' : 'light', false);
+        }
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Mobile Navigation Drawer & Scroll Spy
+     ------------------------------------------------------------------------ */
+  function initNavigation() {
+    const menuToggle = document.getElementById('mobile-menu-toggle');
+    const navMenu = document.getElementById('nav-menu');
+    const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+
+    function setMenuOpen(isOpen) {
+      if (!menuToggle || !navMenu) return;
+      navMenu.classList.toggle('active', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
     }
 
-    function prevCard() {
-        const prevIndex = (currentIndex - 1 + cards.length) % cards.length;
-        showCard(prevIndex);
-    }
+    if (menuToggle && navMenu) {
+      menuToggle.addEventListener('click', function () {
+        const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+        setMenuOpen(!expanded);
+      });
 
-    // Event listeners
-    if (nextBtn) nextBtn.addEventListener('click', nextCard);
-    if (prevBtn) prevBtn.addEventListener('click', prevCard);
-
-    indicators.forEach((indicator, index) => {
-        indicator.addEventListener('click', () => showCard(index));
-    });
-
-    // Auto-play (optional)
-    let autoplayInterval = setInterval(nextCard, 5000);
-
-    // Pause autoplay on hover
-    carousel.addEventListener('mouseenter', () => {
-        clearInterval(autoplayInterval);
-    });
-
-    carousel.addEventListener('mouseleave', () => {
-        autoplayInterval = setInterval(nextCard, 5000);
-    });
-
-    // Keyboard navigation
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'ArrowLeft') {
-            prevCard();
-        } else if (e.key === 'ArrowRight') {
-            nextCard();
-        }
-    });
-}
-
-// ===== ARCHITECTURE DIAGRAM =====
-function initArchitectureDiagram() {
-    const diagramContainer = document.getElementById('architectureDiagram');
-    if (!diagramContainer) return;
-
-    // Clear container
-    diagramContainer.innerHTML = '';
-
-    // Architecture data structure with proper positioning
-    const architectureData = {
-        nodes: [
-            { id: 'client', label: 'Client Apps', type: 'frontend', x: 15, y: 10 },
-            { id: 'api-gateway', label: 'API Gateway', type: 'gateway', x: 50, y: 10 },
-            { id: 'auth-service', label: 'Auth Service', type: 'microservice', x: 15, y: 30 },
-            { id: 'receivable-service', label: 'Receivable Mgmt', type: 'microservice', x: 35, y: 30 },
-            { id: 'reporting-service', label: 'Reporting', type: 'microservice', x: 65, y: 30 },
-            { id: 'etl-engine', label: 'ETL Engine', type: 'etl', x: 50, y: 50 },
-            { id: 'user-db', label: 'User DB', type: 'database', x: 15, y: 70 },
-            { id: 'oracle-db', label: 'Oracle DB', type: 'database', x: 35, y: 70 },
-            { id: 'postgres-db', label: 'PostgreSQL', type: 'database', x: 65, y: 70 },
-            { id: 'data-warehouse', label: 'Data Warehouse', type: 'database', x: 85, y: 70 }
-        ],
-        connections: [
-            { from: 'client', to: 'api-gateway' },
-            { from: 'api-gateway', to: 'auth-service' },
-            { from: 'api-gateway', to: 'receivable-service' },
-            { from: 'api-gateway', to: 'reporting-service' },
-            { from: 'auth-service', to: 'user-db' },
-            { from: 'receivable-service', to: 'oracle-db' },
-            { from: 'receivable-service', to: 'etl-engine' },
-            { from: 'reporting-service', to: 'postgres-db' },
-            { from: 'reporting-service', to: 'etl-engine' },
-            { from: 'etl-engine', to: 'oracle-db' },
-            { from: 'etl-engine', to: 'postgres-db' },
-            { from: 'etl-engine', to: 'data-warehouse' }
-        ],
-        technologies: {
-            'client': ['React.js', 'Mobile Apps', 'Web Apps'],
-            'api-gateway': ['Spring Cloud Gateway', 'JWT', 'Rate Limiting'],
-            'auth-service': ['Spring Security', 'OAuth2', 'JWT'],
-            'receivable-service': ['Spring Boot', 'JPA', 'REST APIs'],
-            'reporting-service': ['Spring Boot', 'Jasper Reports', 'REST APIs'],
-            'etl-engine': ['SSIS', 'Pentaho', 'SQL Server'],
-            'user-db': ['PostgreSQL', 'User Management'],
-            'oracle-db': ['Oracle 19c', 'Financial Data'],
-            'postgres-db': ['PostgreSQL', 'Reporting Data'],
-            'data-warehouse': ['SQL Server', 'Analytics']
-        }
-    };
-
-    // Create SVG
-    const svgNS = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(svgNS, "svg");
-    svg.setAttribute("viewBox", "0 0 100 100");
-    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
-    svg.setAttribute("class", "architecture-svg");
-    svg.style.width = "100%";
-    svg.style.height = "auto";
-    svg.style.minHeight = "500px";
-    svg.style.backgroundColor = "transparent";
-
-    // Draw connections
-    architectureData.connections.forEach(conn => {
-        const fromNode = architectureData.nodes.find(n => n.id === conn.from);
-        const toNode = architectureData.nodes.find(n => n.id === conn.to);
-        
-        if (fromNode && toNode) {
-            const line = document.createElementNS(svgNS, "line");
-            line.setAttribute("x1", fromNode.x);
-            line.setAttribute("y1", fromNode.y);
-            line.setAttribute("x2", toNode.x);
-            line.setAttribute("y2", toNode.y);
-            line.setAttribute("stroke", "var(--gold-accent)");
-            line.setAttribute("stroke-width", "0.8");
-            line.setAttribute("stroke-dasharray", "2");
-            line.setAttribute("opacity", "0.6");
-            svg.appendChild(line);
-        }
-    });
-
-    // Draw nodes
-    architectureData.nodes.forEach(node => {
-        const group = document.createElementNS(svgNS, "g");
-        group.setAttribute("class", `arch-node arch-node-${node.type}`);
-        group.setAttribute("data-node", node.id);
-        group.setAttribute("role", "button");
-        group.setAttribute("tabindex", "0");
-        group.style.cursor = "pointer";
-        
-        // Calculate circle radius based on label length
-        const radius = Math.max(8, Math.min(12, node.label.length * 0.6));
-        
-        // Circle background
-        const circle = document.createElementNS(svgNS, "circle");
-        circle.setAttribute("cx", node.x);
-        circle.setAttribute("cy", node.y);
-        circle.setAttribute("r", radius);
-        circle.setAttribute("fill", "rgba(212, 175, 55, 0.15)");
-        circle.setAttribute("stroke", "var(--gold-accent)");
-        circle.setAttribute("stroke-width", "1");
-        group.appendChild(circle);
-        
-        // Inner circle for hover effect
-        const innerCircle = document.createElementNS(svgNS, "circle");
-        innerCircle.setAttribute("cx", node.x);
-        innerCircle.setAttribute("cy", node.y);
-        innerCircle.setAttribute("r", radius - 1);
-        innerCircle.setAttribute("fill", "rgba(212, 175, 55, 0.05)");
-        innerCircle.setAttribute("stroke", "none");
-        group.appendChild(innerCircle);
-        
-        // Text label
-        const text = document.createElementNS(svgNS, "text");
-        text.setAttribute("x", node.x);
-        text.setAttribute("y", node.y);
-        text.setAttribute("text-anchor", "middle");
-        text.setAttribute("dominant-baseline", "middle");
-        text.setAttribute("fill", "var(--gold-accent)");
-        text.setAttribute("font-size", Math.min(4, radius - 2));
-        text.setAttribute("font-weight", "500");
-        text.textContent = node.label;
-        group.appendChild(text);
-        
-        // Tooltip on hover
-        group.addEventListener("mouseenter", function(e) {
-            circle.setAttribute("stroke-width", "2");
-            circle.setAttribute("r", radius + 1);
-            innerCircle.setAttribute("fill", "rgba(212, 175, 55, 0.2)");
-            
-            // Show tooltip
-            showTooltip(node, e);
+      navLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMenuOpen(false);
         });
-        
-        group.addEventListener("mouseleave", function() {
-            circle.setAttribute("stroke-width", "1");
-            circle.setAttribute("r", radius);
-            innerCircle.setAttribute("fill", "rgba(212, 175, 55, 0.05)");
-            hideTooltip();
-        });
-        
-        group.addEventListener("click", function() {
-            showNodeDetails(node);
-        });
-        
-        svg.appendChild(group);
-    });
-    
-    diagramContainer.appendChild(svg);
-    
-    // Tooltip element
-    let tooltipElement = null;
-    
-    function showTooltip(node, event) {
-        if (tooltipElement) {
-            tooltipElement.remove();
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+          setMenuOpen(false);
         }
-        
-        tooltipElement = document.createElement("div");
-        tooltipElement.className = "arch-tooltip";
-        tooltipElement.innerHTML = `
-            <strong>${node.label}</strong><br>
-            <small>${architectureData.technologies[node.id]?.[0] || "Technology"}</small>
-        `;
-        tooltipElement.style.position = "fixed";
-        tooltipElement.style.backgroundColor = "var(--navy-primary)";
-        tooltipElement.style.color = "var(--gold-accent)";
-        tooltipElement.style.padding = "8px 12px";
-        tooltipElement.style.borderRadius = "8px";
-        tooltipElement.style.fontSize = "12px";
-        tooltipElement.style.border = "1px solid var(--gold-accent)";
-        tooltipElement.style.zIndex = "1000";
-        tooltipElement.style.pointerEvents = "none";
-        tooltipElement.style.whiteSpace = "nowrap";
-        
-        document.body.appendChild(tooltipElement);
-        
-        const rect = event.target.getBoundingClientRect();
-        tooltipElement.style.left = rect.left + rect.width / 2 - tooltipElement.offsetWidth / 2 + "px";
-        tooltipElement.style.top = rect.top - tooltipElement.offsetHeight - 10 + "px";
-    }
-    
-    function hideTooltip() {
-        if (tooltipElement) {
-            tooltipElement.remove();
-            tooltipElement = null;
+      });
+
+      document.addEventListener('click', function (event) {
+        if (
+          navMenu.classList.contains('active') &&
+          !navMenu.contains(event.target) &&
+          !menuToggle.contains(event.target)
+        ) {
+          setMenuOpen(false);
         }
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth >= 1024) {
+          setMenuOpen(false);
+        }
+      });
     }
-    
-    function showNodeDetails(node) {
-        const infoPanel = document.querySelector(".info-panel");
-        if (!infoPanel) return;
-        
-        const techs = architectureData.technologies[node.id] || ["Technology"];
-        const connections = architectureData.connections
-            .filter(conn => conn.from === node.id || conn.to === node.id)
-            .map(conn => {
-                const connectedNode = architectureData.nodes.find(n => 
-                    n.id === (conn.from === node.id ? conn.to : conn.from)
-                );
-                return connectedNode ? connectedNode.label : "";
+
+    // Active section highlight via IntersectionObserver
+    const sections = Array.from(document.querySelectorAll('main > section[id]'));
+    if ('IntersectionObserver' in window && sections.length) {
+      const observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach(function (link) {
+              const isMatch = link.getAttribute('href') === '#' + id;
+              link.classList.toggle('active', isMatch);
             });
-        
-        infoPanel.innerHTML = `
-            <h3 class="info-title">${node.label}</h3>
-            <p class="info-description">
-                Click on any component to explore the technologies and connections.
-            </p>
-            <div class="node-details">
-                <h4>Technologies:</h4>
-                <ul>
-                    ${techs.map(tech => `<li>${tech}</li>`).join("")}
-                </ul>
-                <h4>Connections:</h4>
-                <ul>
-                    ${connections.length > 0 
-                        ? connections.map(conn => `<li>${conn}</li>`).join("")
-                        : "<li>No direct connections</li>"
-                    }
-                </ul>
-            </div>
-        `;
-    }
-}
-
-// ===== SMOOTH SCROLLING =====
-function initSmoothScrolling() {
-    // Smooth scroll for navigation links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                const headerOffset = 80;
-                const elementPosition = target.offsetTop;
-                const offsetPosition = elementPosition - headerOffset;
-
-                window.scrollTo({
-                    top: offsetPosition,
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
-}
-
-// ===== SCROLL ANIMATIONS =====
-function initScrollAnimations() {
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('fade-in-up');
-            }
-        });
-    }, observerOptions);
-
-    // Observe all sections except hero
-    document.querySelectorAll('section:not(.hero-section)').forEach(section => {
+          });
+        },
+        { rootMargin: '-35% 0px -55% 0px' }
+      );
+      sections.forEach(function (section) {
         observer.observe(section);
-    });
+      });
+    }
+  }
 
-    // Observe expertise cards with staggered animation
-    document.querySelectorAll('.expertise-card').forEach((card, index) => {
-        card.style.transitionDelay = `${index * 0.1}s`;
-        observer.observe(card);
-    });
+  /* ------------------------------------------------------------------------
+     4. Featured Projects Carousel (Buttons, Dots, Keyboard & Touch Swipe)
+     ------------------------------------------------------------------------ */
+  function initCarousel() {
+    const track = document.getElementById('carousel-track');
+    const viewport = document.getElementById('carousel-viewport');
+    const prevBtn = document.getElementById('carousel-prev');
+    const nextBtn = document.getElementById('carousel-next');
+    const counter = document.getElementById('carousel-counter');
+    const dots = Array.from(document.querySelectorAll('.carousel-dot'));
 
-    // Observe timeline items
-    document.querySelectorAll('.timeline-item').forEach((item, index) => {
-        item.style.transitionDelay = `${index * 0.2}s`;
-        observer.observe(item);
-    });
-}
+    if (!track || !viewport) return;
 
-// ===== CONTACT FORM =====
-function initContactForm() {
-    // Since this is a portfolio without backend, we'll just show a success message
-    const contactLinks = document.querySelectorAll('.contact-link');
+    const totalSlides = track.children.length;
+    let currentIndex = 0;
+    let touchStartX = 0;
 
-    contactLinks.forEach(link => {
-        if (link.href.startsWith('mailto:')) {
-            link.addEventListener('click', function(e) {
-                // Track contact click (could integrate with analytics)
-                console.log('Contact link clicked:', this.href);
+    function goToSlide(index) {
+      currentIndex = (index + totalSlides) % totalSlides;
+      track.style.transform = 'translateX(-' + currentIndex * 100 + '%)';
 
-                // Show success message (optional)
-                showNotification('Opening email client...', 'success');
-            });
+      if (counter) {
+        counter.textContent = currentIndex + 1 + ' / ' + totalSlides;
+      }
+
+      dots.forEach(function (dot, idx) {
+        const isActive = idx === currentIndex;
+        dot.classList.toggle('active', isActive);
+        if (isActive) {
+          dot.setAttribute('aria-current', 'true');
+        } else {
+          dot.removeAttribute('aria-current');
         }
-    });
-}
-
-// ===== UTILITY FUNCTIONS =====
-function showNotification(message, type = 'info') {
-    // Create notification element
-    const notification = document.createElement('div');
-    notification.className = `notification notification-${type}`;
-    notification.textContent = message;
-
-    // Add to page
-    document.body.appendChild(notification);
-
-    // Show notification
-    setTimeout(() => notification.classList.add('show'), 100);
-
-    // Hide and remove notification
-    setTimeout(() => {
-        notification.classList.remove('show');
-        setTimeout(() => document.body.removeChild(notification), 300);
-    }, 3000);
-}
-
-// ===== PERFORMANCE OPTIMIZATION =====
-function debounce(func, wait) {
-    let timeout;
-    return function executedFunction(...args) {
-        const later = () => {
-            clearTimeout(timeout);
-            func(...args);
-        };
-        clearTimeout(timeout);
-        timeout = setTimeout(later, wait);
-    };
-}
-
-// ===== PWA FEATURES =====
-if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function() {
-        // Register service worker for PWA capabilities
-        // Note: Would need actual service worker file for full PWA
-        console.log('PWA capabilities ready');
-    });
-}
-
-// ===== ACCESSIBILITY =====
-function initAccessibility() {
-    // Add skip link functionality
-    const skipLink = document.querySelector('.skip-link');
-    if (skipLink) {
-        skipLink.addEventListener('click', function() {
-            const mainContent = document.querySelector('main') || document.querySelector('.hero-section');
-            if (mainContent) {
-                mainContent.focus();
-                mainContent.scrollIntoView();
-            }
-        });
+      });
     }
 
-    // Add keyboard navigation for carousel
-    document.addEventListener('keydown', function(e) {
-        // ESC to close mobile menu
-        if (e.key === 'Escape') {
-            const mobileMenu = document.querySelector('.nav-menu.active');
-            const mobileToggle = document.querySelector('.mobile-menu-toggle');
-            if (mobileMenu && mobileToggle) {
-                mobileMenu.classList.remove('active');
-                mobileToggle.setAttribute('aria-expanded', 'false');
-            }
-        }
-    });
-}
-
-// ===== ANALYTICS & TRACKING =====
-function initAnalytics() {
-    // Track page views and interactions
-    const trackEvent = (eventName, eventData = {}) => {
-        console.log('Analytics Event:', eventName, eventData);
-        // Could integrate with Google Analytics, Mixpanel, etc.
-    };
-
-    // Track theme changes
-    document.querySelector('.theme-toggle')?.addEventListener('click', () => {
-        trackEvent('theme_toggle', { theme: document.documentElement.getAttribute('data-theme') });
-    });
-
-    // Track project views
-    document.querySelectorAll('.project-card').forEach(card => {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    trackEvent('project_view', { project: card.querySelector('.project-title').textContent });
-                }
-            });
-        });
-        observer.observe(card);
-    });
-
-    // Track contact clicks
-    document.querySelectorAll('.contact-link').forEach(link => {
-        link.addEventListener('click', () => {
-            trackEvent('contact_click', { type: link.href.startsWith('mailto:') ? 'email' : 'social' });
-        });
-    });
-}
-
-// ===== ERROR HANDLING =====
-window.addEventListener('error', function(e) {
-    console.error('JavaScript Error:', e.error);
-    // Could send error reports to monitoring service
-});
-
-window.addEventListener('unhandledrejection', function(e) {
-    console.error('Unhandled Promise Rejection:', e.reason);
-    // Could send error reports to monitoring service
-});
-
-// ===== LAZY LOADING =====
-function initLazyLoading() {
-    // Intersection Observer for lazy loading images (if any)
-    const imageObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const img = entry.target;
-                img.src = img.dataset.src;
-                img.classList.remove('lazy');
-                observer.unobserve(img);
-            }
-        });
-    });
-
-    // Observe all images with data-src attribute
-    document.querySelectorAll('img[data-src]').forEach(img => {
-        imageObserver.observe(img);
-    });
-}
-
-// ===== INITIALIZE ALL FEATURES =====
-function init() {
-    initAccessibility();
-    initAnalytics();
-    initLazyLoading();
-
-    // Performance monitoring
-    if ('performance' in window) {
-        window.addEventListener('load', function() {
-            setTimeout(() => {
-                const perfData = performance.getEntriesByType('navigation')[0];
-                console.log('Page Load Time:', perfData.loadEventEnd - perfData.fetchStart, 'ms');
-            }, 0);
-        });
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        goToSlide(currentIndex - 1);
+      });
     }
-}
 
-// Initialize everything when DOM is ready
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-} else {
-    init();
-}
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        goToSlide(currentIndex + 1);
+      });
+    }
+
+    dots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        const slideIndex = Number(dot.getAttribute('data-slide'));
+        if (!Number.isNaN(slideIndex)) {
+          goToSlide(slideIndex);
+        }
+      });
+    });
+
+    // Touch swipe support for mobile-first UX
+    viewport.addEventListener(
+      'touchstart',
+      function (event) {
+        touchStartX = event.changedTouches[0].clientX;
+      },
+      { passive: true }
+    );
+
+    viewport.addEventListener(
+      'touchend',
+      function (event) {
+        const deltaX = event.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(deltaX) > 45) {
+          goToSlide(deltaX < 0 ? currentIndex + 1 : currentIndex - 1);
+        }
+      },
+      { passive: true }
+    );
+
+    goToSlide(0);
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Interactive Financial Systems Architecture SVG Diagram
+     ------------------------------------------------------------------------ */
+  function initArchitectureDiagram() {
+    const svg = document.getElementById('architecture-svg');
+    const filterButtons = Array.from(document.querySelectorAll('.filter-chip'));
+    const panelCategory = document.getElementById('panel-category');
+    const panelTitle = document.getElementById('panel-title');
+    const panelDescription = document.getElementById('panel-description');
+    const panelTech = document.getElementById('panel-tech');
+    const panelImpact = document.getElementById('panel-impact');
+    const panelConnections = document.getElementById('panel-connections');
+
+    if (!svg) return;
+
+    const NODE_W = 186;
+    const NODE_H = 68;
+    const nodeMap = new Map(architectureData.nodes.map(function (n) { return [n.id, n]; }));
+
+    let activeFilter = 'all';
+    let selectedNodeId = 'onboarding';
+
+    function createSvgEl(tag, attrs) {
+      const el = document.createElementNS(SVG_NS, tag);
+      Object.keys(attrs).forEach(function (key) {
+        el.setAttribute(key, attrs[key]);
+      });
+      return el;
+    }
+
+    function getConnectedNodeIds(nodeId) {
+      const connected = new Set();
+      architectureData.edges.forEach(function (edge) {
+        if (edge.from === nodeId) connected.add(edge.to);
+        if (edge.to === nodeId) connected.add(edge.from);
+      });
+      return Array.from(connected);
+    }
+
+    function renderPanel(nodeId) {
+      const node = nodeMap.get(nodeId);
+      if (!node) return;
+
+      panelCategory.textContent = node.category;
+      panelTitle.textContent = node.title;
+      panelDescription.textContent = node.description;
+      panelImpact.textContent = node.impact;
+
+      panelTech.innerHTML = '';
+      node.technologies.forEach(function (tech) {
+        const li = document.createElement('li');
+        li.textContent = tech;
+        panelTech.appendChild(li);
+      });
+
+      panelConnections.innerHTML = '';
+      getConnectedNodeIds(nodeId).forEach(function (connId) {
+        const target = nodeMap.get(connId);
+        if (!target) return;
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = target.title;
+        btn.addEventListener('click', function () {
+          selectNode(target.id);
+        });
+        li.appendChild(btn);
+        panelConnections.appendChild(li);
+      });
+    }
+
+    function updateVisualState() {
+      const connectedIds = new Set(getConnectedNodeIds(selectedNodeId));
+      connectedIds.add(selectedNodeId);
+
+      svg.querySelectorAll('.arch-node').forEach(function (group) {
+        const id = group.getAttribute('data-id');
+        const node = nodeMap.get(id);
+        const matchesFilter = activeFilter === 'all' || (node && node.domains.includes(activeFilter));
+        const isSelected = id === selectedNodeId;
+
+        group.classList.toggle('is-selected', isSelected);
+        group.classList.toggle('is-dimmed', !matchesFilter);
+        group.setAttribute('aria-pressed', String(isSelected));
+      });
+
+      svg.querySelectorAll('.arch-edge').forEach(function (line) {
+        const from = line.getAttribute('data-from');
+        const to = line.getAttribute('data-to');
+        const edgeObj = architectureData.edges.find(function (e) {
+          return e.from === from && e.to === to;
+        });
+        const matchesFilter = activeFilter === 'all' || (edgeObj && edgeObj.domains.includes(activeFilter));
+        const touchesSelected = from === selectedNodeId || to === selectedNodeId;
+
+        line.classList.toggle('is-highlighted', matchesFilter && touchesSelected);
+        line.classList.toggle('is-dimmed', !matchesFilter);
+      });
+    }
+
+    function selectNode(nodeId) {
+      selectedNodeId = nodeId;
+      renderPanel(nodeId);
+      updateVisualState();
+    }
+
+    // Build SVG layers (Edges below Nodes)
+    const edgesLayer = createSvgEl('g', { class: 'arch-edges-layer' });
+    const nodesLayer = createSvgEl('g', { class: 'arch-nodes-layer' });
+
+    architectureData.edges.forEach(function (edge) {
+      const fromNode = nodeMap.get(edge.from);
+      const toNode = nodeMap.get(edge.to);
+      if (!fromNode || !toNode) return;
+
+      const line = createSvgEl('line', {
+        x1: String(fromNode.x),
+        y1: String(fromNode.y),
+        x2: String(toNode.x),
+        y2: String(toNode.y),
+        class: 'arch-edge',
+        'data-from': edge.from,
+        'data-to': edge.to
+      });
+      edgesLayer.appendChild(line);
+    });
+
+    architectureData.nodes.forEach(function (node) {
+      const group = createSvgEl('g', {
+        class: 'arch-node',
+        'data-id': node.id,
+        tabindex: '0',
+        role: 'button',
+        'aria-label': node.title + ' — ' + node.subtitle
+      });
+
+      const rect = createSvgEl('rect', {
+        x: String(node.x - NODE_W / 2),
+        y: String(node.y - NODE_H / 2),
+        width: String(NODE_W),
+        height: String(NODE_H),
+        rx: '12',
+        class: 'arch-node-rect'
+      });
+
+      const accentBar = createSvgEl('rect', {
+        x: String(node.x - NODE_W / 2 + 12),
+        y: String(node.y - NODE_H / 2 + 8),
+        width: String(NODE_W - 24),
+        height: '4',
+        fill: node.categoryColor,
+        class: 'arch-node-accent'
+      });
+
+      const title = createSvgEl('text', {
+        x: String(node.x),
+        y: String(node.y - 4),
+        class: 'arch-node-title'
+      });
+      title.textContent = node.title;
+
+      const subtitle = createSvgEl('text', {
+        x: String(node.x),
+        y: String(node.y + 15),
+        class: 'arch-node-sub'
+      });
+      subtitle.textContent = node.subtitle;
+
+      group.appendChild(rect);
+      group.appendChild(accentBar);
+      group.appendChild(title);
+      group.appendChild(subtitle);
+
+      group.addEventListener('click', function () {
+        selectNode(node.id);
+      });
+
+      group.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          selectNode(node.id);
+        }
+      });
+
+      nodesLayer.appendChild(group);
+    });
+
+    svg.innerHTML = '';
+    svg.appendChild(edgesLayer);
+    svg.appendChild(nodesLayer);
+
+    // Filter chips
+    filterButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeFilter = btn.getAttribute('data-filter') || 'all';
+        filterButtons.forEach(function (b) {
+          const isActive = b === btn;
+          b.classList.toggle('active', isActive);
+          b.setAttribute('aria-selected', String(isActive));
+        });
+
+        const currentNode = nodeMap.get(selectedNodeId);
+        if (activeFilter !== 'all' && currentNode && !currentNode.domains.includes(activeFilter)) {
+          const firstMatch = architectureData.nodes.find(function (n) {
+            return n.domains.includes(activeFilter);
+          });
+          if (firstMatch) {
+            selectedNodeId = firstMatch.id;
+            renderPanel(selectedNodeId);
+          }
+        }
+        updateVisualState();
+      });
+    });
+
+    selectNode(selectedNodeId);
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Scroll Reveal & Footer Year
+     ------------------------------------------------------------------------ */
+  function initReveal() {
+    const elements = Array.from(document.querySelectorAll('.reveal'));
+    if (!elements.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+      elements.forEach(function (el) {
+        el.classList.add('is-visible');
+      });
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    elements.forEach(function (el) {
+      observer.observe(el);
+    });
+  }
+
+  function initYear() {
+    const yearEl = document.getElementById('current-year');
+    if (yearEl) {
+      yearEl.textContent = String(new Date().getFullYear());
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    initTheme();
+    initNavigation();
+    initCarousel();
+    initArchitectureDiagram();
+    initReveal();
+    initYear();
+  });
+})();
